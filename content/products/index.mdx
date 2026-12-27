@@ -1,40 +1,39 @@
 ---
-title: Products
-description: When to use Codemap, Persist, Layers, or Lossless — open-source TypeScript and JavaScript libraries from Stainless Code, with docs and npm links.
+title: Tools
+description: The question each Stainless Code tool answers, how to install it, when to use it, and when something simpler will do.
 search:
-  keywords: [catalog, libraries, npm]
+  keywords: [catalog, tools, libraries, npm, install]
   boost: 2
 related:
   - /about
   - /team
+mode: center
 ---
 
-Need a structural index for agents, hydration-aware store persistence, awaitable overlays, or lossless context management? Start from the catalog below. Why we ship this way: [About](/about).
+Find your question, then open the tool that answers it.
 
-## Libraries
+## The questions
 
-| Product | One-liner | Docs | npm |
-| ------- | --------- | ---- | --- |
-| **Codemap** | Local SQLite index for agents — SQL and recipes instead of scanning the tree | [docs](https://stainless-code.com/codemap) | [`@stainless-code/codemap`](https://npmx.dev/@stainless-code/codemap) |
-| **Persist** | Any store, any storage — one middleware, no hydrate flash | [docs](https://stainless-code.com/persist) | [`@stainless-code/persist`](https://npmx.dev/@stainless-code/persist) |
-| **Layers** | Headless modal/dialog/drawer/popover/toast manager — open any layer from anywhere | [docs](https://stainless-code.com/layers) | [`@stainless-code/layers`](https://npmx.dev/@stainless-code/layers) |
-| **Lossless** | Lossless context management for coding agents — aged history becomes summary pointers, every message stays verbatim and searchable | [docs](https://stainless-code.com/lossless) | `pi-lossless` · `lossless-core` |
+| Question | Tool | Install |
+| -------- | ---- | ------- |
+| Who calls this function? | [**Codemap**](https://stainless-code.com/codemap) | `npm i -g @stainless-code/codemap` |
+| Is my saved state back yet? | [**Persist**](https://stainless-code.com/persist) | `npm i @stainless-code/persist` |
+| Can I open a dialog from here? | [**Layers**](https://stainless-code.com/layers) | `npm i @stainless-code/layers` |
+| What did we decide earlier? | [**Lossless**](https://stainless-code.com/lossless) | `pi install npm:pi-lossless` |
+| Can this merge? | [**Verdict**](https://stainless-code.com/verdict) | `npm i -g @stainless-code/verdict` |
 
-## When to reach for each
+## When to use each
 
-- **Codemap** — Use when an agent (or tool) needs a local structural map of a codebase — symbols, imports, and calls — as SQL and recipes instead of scanning the tree.
-- **Persist** — Use when a reactive store needs hydration-aware persistence across storage backends — one middleware, no flash of empty state.
-- **Layers** — Use when overlays should open from anywhere as awaitable calls on a named stack — headless core plus framework adapters, not ad-hoc dialog state.
-- **Lossless** — Use when agent sessions outgrow the context window — aged history becomes summary pointers while every message stays verbatim and searchable.
+- **Codemap.** Your agent keeps opening files to find out where things are defined, imported or called. Codemap answers from an index, with ready-made recipes or your own SQL.
+- **Persist.** State has to survive a reload, and you don’t want to solve that again for every store. It also handles migrations, expiry and syncing between tabs. For one store in localStorage, the store’s own plugin is enough.
+- **Layers.** Dialogs open from more than one place, stack on top of each other, or have to return an answer. For a single dialog in a single component, a plain component is simpler.
+- **Lossless.** Your agent sessions run long enough to hit the context limit, and what was said early on still matters. It runs in Pi and OpenCode.
+- **Verdict.** You want a review before you merge, from the agent you already have, with every finding graded by how it was checked. The same tool can block the merge in CI.
 
-Different problems. No forced stack — pick one package or several.
+## Older packages
 
-## Legacy / adjacent
-
-Older React utilities under the same org (npm-homed; no dedicated docs site today):
+These React utilities are on npm and have no docs site.
 
 - [`@stainless-code/react-custom-events`](https://npmx.dev/@stainless-code/react-custom-events)
 - [`@stainless-code/react-paginate`](https://npmx.dev/@stainless-code/react-paginate)
 - [`@stainless-code/react-memo`](https://npmx.dev/@stainless-code/react-memo)
-
-Archive / npm links — not the primary product index.

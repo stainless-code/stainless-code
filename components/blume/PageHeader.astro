@@ -1,0 +1,83 @@
+---
+/**
+ * Two-line page title: the page name in ink, a plain fact about it in grey,
+ * and the lead beside it. Presentational: Blume's template already renders the
+ * real h1, which `theme.css` keeps for assistive tech and search engines.
+ */
+import { HUB_PAGES } from "../pages.ts";
+
+interface Props {
+  page: { title: string; description?: string };
+  route: string;
+}
+
+const { page, route } = Astro.props;
+
+const secondLine = HUB_PAGES.find((hub) => hub.href === route)?.line;
+---
+
+<header class="page-header">
+  <p aria-hidden="true" class="title">
+    {page.title}
+    {secondLine && <span>{secondLine}</span>}
+  </p>
+  <div>
+    {page.description && <p class="lead">{page.description}</p>}
+    <a href={`${route}.md`}>Read as Markdown ↗</a>
+  </div>
+</header>
+
+<style>
+  .page-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 2.75rem 2rem;
+    max-width: 69.5rem;
+    margin: 2.5rem auto 5rem;
+  }
+
+  .title {
+    margin: 0;
+    font-size: clamp(3.5rem, 10.5vw, 8.5rem);
+    font-weight: 900;
+    letter-spacing: -0.06em;
+    line-height: 0.84;
+  }
+
+  .title span {
+    display: block;
+    color: var(--sc-ghost);
+  }
+
+  div {
+    max-width: 19rem;
+    margin-bottom: 0.5rem;
+    color: var(--sc-label);
+    font-family: var(--blume-font-mono);
+    font-size: 0.75rem;
+    line-height: 1.6;
+  }
+
+  .lead {
+    margin: 0 0 0.75rem;
+  }
+
+  a {
+    color: var(--sc-ink);
+    font-weight: 500;
+    text-decoration: underline;
+    text-underline-offset: 0.3em;
+  }
+
+  @media (max-width: 47rem) {
+    .page-header {
+      margin-block: 1rem 3rem;
+    }
+
+    div {
+      max-width: 24rem;
+    }
+  }
+</style>

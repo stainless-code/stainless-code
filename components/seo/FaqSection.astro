@@ -1,6 +1,7 @@
 ---
 import Accordion from "blume/components/content/Accordion.astro";
 import AccordionItem from "blume/components/content/AccordionItem.astro";
+
 import { COMPANY_FAQS } from "./company-faqs.ts";
 
 const faqJsonLd = JSON.stringify({
@@ -18,11 +19,9 @@ const faqJsonLd = JSON.stringify({
 ---
 
 <Accordion>
-  {
-    COMPANY_FAQS.map((faq) => (
-      <AccordionItem title={faq.question}>{faq.answer}</AccordionItem>
-    ))
-  }
+  {COMPANY_FAQS.map((faq) => (
+    <AccordionItem title={faq.question}>{faq.answer}</AccordionItem>
+  ))}
 </Accordion>
 
 <script is:inline set:html={faqJsonLd} type="application/ld+json" />

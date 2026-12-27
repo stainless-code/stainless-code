@@ -3,36 +3,31 @@ export const COMPANY_FAQS = [
   {
     question: "Is Stainless Code a platform?",
     answer:
-      "No. We ship independent open-source libraries — not a unified suite or hosted platform. Pick the packages you need.",
+      "No. The tools don’t depend on each other, and there is nothing hosted to sign up for.",
   },
   {
-    question: "Where do product docs live?",
+    question: "How do the tools differ?",
     answer:
-      "Each library has its own docs site under stainless-code.com (for example /codemap, /persist, /layers, /lossless). This hub is the company index and pitch — not a second copy of those guides.",
+      "Each one answers a different question. Codemap: who calls this function? Persist: is my saved state back yet? Layers: can I open a dialog from here? Lossless: what did we decide earlier? Verdict: can this merge?",
   },
   {
-    question: "How do Codemap, Persist, Layers, and Lossless differ?",
+    question: "Are they open source?",
     answer:
-      "Codemap indexes a local codebase for agents (SQL and recipes instead of scanning the tree). Persist adds hydration-aware persistence to reactive stores. Layers is a headless overlay manager — open any layer from anywhere. Lossless manages context for coding agents — aged history becomes summary pointers while every message stays verbatim and searchable. Different problems; no forced stack.",
-  },
-  {
-    question: "Are the libraries open source?",
-    answer:
-      "Yes. Work lives under the stainless-code GitHub org and is typically MIT-licensed. Check each package for its license file.",
+      "Yes. The source is public in the stainless-code organization on GitHub, under the MIT license.",
   },
   {
     question: "What is llms.txt?",
     answer:
-      "A machine-readable docs map for AI agents. Product sites publish llms.txt so agents can navigate the docs without scraping the whole tree.",
+      "A plain-text map of a docs site, written for AI agents. Every tool publishes one, so an agent can go straight to the right page instead of crawling the whole site.",
   },
   {
     question: "Who maintains Stainless Code?",
     answer:
-      "Today, founder and maintainer Sutu Sebastian. Team has profile links; Contact has the company email for partnerships.",
+      "Sutu Sebastian, who also founded it. The Team page has links to follow, and the Contact page has an email address.",
   },
   {
-    question: "Does Stainless Code have a client portfolio?",
+    question: "Does Stainless Code take on client work?",
     answer:
-      "Stainless Code ships open-source libraries. The Experience page covers the founder’s background — SoftState, Flowbite React, and other product work — with client attribution kept on those companies’ own sites where it belongs.",
+      "Yes. Alongside the open-source tools, Sutu Sebastian builds software for companies, in whatever language and stack the project needs. The Experience page shows past projects, and the Contact page has the email address.",
   },
 ] as const;

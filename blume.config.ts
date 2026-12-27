@@ -7,11 +7,9 @@ import { CURATED_POPULAR } from "./components/curated-popular";
 
 const title = "Stainless Code";
 /** Custom `.astro` pages have no frontmatter — name OG cards (else humanized segment). */
-const homeTitle = `${title} — Open-source tooling for JS/TS and AI agents.`;
+const homeTitle = `${title}: ${COMPANY.tagline}`;
 const notFoundTitle = "Page not found";
-/** Capacity pitch — searchable category language; do not restate the brand beat (docs-voice). */
-const description =
-  "Open-source TypeScript and JavaScript libraries with sharp contracts — tooling for modern apps and AI-agent workflows.";
+const { description } = COMPANY;
 
 export default defineConfig({
   title,
@@ -28,17 +26,18 @@ export default defineConfig({
 
   lastModified: "git",
 
+  // Votes are analytics events, and this site has no analytics.
+  feedback: false,
+
   content: {
     sources: [filesystem({ root: "content" })],
   },
 
   navigation: {
     tabs: [
-      { label: "Products", path: "/products" },
+      { label: "Tools", path: "/products" },
       { label: "About", path: "/about" },
       { label: "Team", path: "/team" },
-      { label: "Experience", path: "/experience" },
-      { label: "Contact", path: "/contact" },
     ],
     sidebar: { display: "flat" },
   },
@@ -46,7 +45,7 @@ export default defineConfig({
   footer: {
     links: [
       { label: "About", href: "/about" },
-      { label: "Products", href: "/products" },
+      { label: "Tools", href: "/products" },
       { label: "Team", href: "/team" },
       { label: "Experience", href: "/experience" },
       { label: "Contact", href: "/contact" },
@@ -59,16 +58,17 @@ export default defineConfig({
     },
   },
 
-  // Zinc shell + steel accent (not Codemap blue / Persist amber / Layers teal).
+  // Ink on paper. Product colors belong to products (see `theme.css`).
   theme: {
-    accent: { light: "#3f3f46", dark: "#a1a1aa" },
-    background: { light: "#fafafa", dark: "#18181b" },
-    radius: "sm",
+    accent: { light: "#111111", dark: "#ededea" },
+    background: { light: "#ededea", dark: "#111110" },
+    radius: "md",
     mode: "system",
     fonts: {
-      display: "inter-tight",
-      body: "inter",
-      mono: "geist-mono",
+      // Curated slug stops at 700; the wordmark and page titles need 800–900.
+      display: { name: "Inter Tight", weights: ["400..900"] },
+      body: { name: "Inter Tight", weights: ["400..900"] },
+      mono: "jetbrains-mono",
     },
   },
 
@@ -99,6 +99,18 @@ export default defineConfig({
   seo: {
     og: {
       enabled: true,
+      fonts: [
+        { name: "Inter Tight", weight: [400, 600] },
+        { name: "JetBrains Mono", weight: 400 },
+      ],
+      logo: "public/brand/og-mark.svg",
+      palette: {
+        accent: "#111111",
+        background: "#ededea",
+        border: "#cfcfca",
+        foreground: "#111111",
+        muted: "#5e5e5a",
+      },
       titles: { "/": homeTitle, "/404": notFoundTitle },
     },
     sitemap: true,

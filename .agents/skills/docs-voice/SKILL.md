@@ -5,33 +5,39 @@ description: Voice, tone, and format for the Stainless Code company hub. Use whe
 
 # Docs voice — Stainless Code hub
 
-Mixture of Codemap / Persist / Layers / Lossless docs-voice, thinned for a **company index** (not a product docs tree). Keep landing, About, Products, and footer reading like one voice.
+Mixture of Codemap / Persist / Layers / Lossless / Verdict docs-voice, thinned for a **company index** (not a product docs tree). Keep landing, About, Products, and footer reading like one voice.
 
 Landing shape borrows clarity from peer org hubs (category claim → why → browse → CTA) without their hype, stats, or partner walls.
 
 ## Voice in one line
 
-Senior-dev to senior-dev: concrete, dry, honest about scope. Pragmatic marketing — searchable category language, clear CTAs — without slogans that sound like ads.
+One developer talking to another: concrete, dry, honest about scope. If a visitor would need the docs to follow the sentence, it belongs in the docs.
 
 ## Do
 
-- **Brand beat ≠ capacity pitch.** Category line for H1 accent / OG title. Site `description` expands with TypeScript/JavaScript + sharp contracts — no package roll call.
-- **Landing rhythm:** Hero (who + for whom) → Why (3 principles) → Browse libraries → Final CTA. Period-terminated marketing headers.
-- **Lead with the pain or the contract, then the catalog.** "Platform glue…" → "libraries with sharp contracts."
-- **Product cards: title = product name; body = that product's capacity one-liner.** Cards name packages; hero/OG/footer do not.
-- **SEO without stuffing.** Prefer natural phrases people search (`TypeScript`, `JavaScript`, `open-source`, `AI agents`) inside honest sentences.
+- **Every product leads with its question.** One question a user would really ask, then the product name ("Can this merge?" → Verdict). Questions live in `pages/_home/products.ts`; a new product needs one before it goes on the panel.
+- **Describe what products do, not what they are written in.** Say the plain version: "nothing flashes empty", not "no hydrate flash"; "files", not "the tree"; "summarized", not "summary pointers".
+- **No "we" or "us".** Stainless Code is one person. Name Stainless Code, name Sutu Sebastian, or address the reader.
+- **No em dashes in visible copy.** End the sentence or use a comma (see `unslop`).
+- **Say when not to use a tool** where the docs already concede it. It earns more trust than another feature.
+- **Landing rhythm:** Hero (H1 + tool panel) → Why (3 principles) → Tools → Where to next. Section titles are plain labels; principle titles end in a period.
+- **Page titles are two lines:** the page name, then one plain fact in grey ("Team / of one."). Second lines live in `components/pages.ts`.
+- **Lead with the question, then the tool that answers it.**
+- **Product rows: name, question, one plain line about what it works with.** The panel answers the question (`detail`); the row (`pitch`) must add something new.
+- **SEO without stuffing.** Prefer natural phrases people search (`open-source`, `developer tools`, `AI agents`, `code review`) inside honest sentences.
 - **One idea per sentence in leads.** Short claim first, then expand.
 - **Outbound to products.** Absolute product URLs. Hub owns company chrome only.
 - **About earns unique facts.** Hub vs product docs, how to contribute/issues, MIT/org — not a paste of the home pitch. FAQ answers live in `components/seo/company-faqs.ts` (body + FAQPage schema).
-- **Products: when-to-use.** One honest sentence per library on `/products` (problem → package). Keep brand beat free of package roll call.
+- **Tools page: when to use each.** Start from the situation the reader is in, then what the tool does about it.
 - **Team & Contact are honest.** One-person org today (`components/company.ts`). No fake teammates or invented Stainless Code customers. Social links only when real (GitHub, LinkedIn, X, Bluesky).
+- **Tools first, client work second.** Stainless Code also takes on client work, in any language or stack, so never narrow it to one. Say it plainly in the closing plates, Team, About and Contact. Never claim availability, rates or results, and never put client names on the home page.
 - **Experience ≠ client wall.** `/experience` is founder background under Sutu Sebastian (including pre–Stainless Code work such as Ledidi). SoftState portfolio clients stay attributed to SoftState — never “Trusted by” on the Stainless Code home.
 
 ## Don't
 
 - Don't open a page with a 60+ word sentence.
 - Don't restate the frontmatter `description` in the first body sentence on MDX pages.
-- Don't enumerate the current package set in brand beat, site description, footer, or hero.
+- Don't enumerate the current package set in brand beat, site description, or hero copy. The hero panel and footer list packages from `pages/_home/products.ts`; never type names by hand. Never number or count products: more are coming, and a count tells a visitor nothing.
 - Don't advertise hosting topology or the docs framework in capacity / SEO / public copy.
 - Don't manufacture social proof, download counts, partner logos, or maturity adjectives ("production-grade", "battle-tested", "world-class").
 - Don't hype ("blazing-fast", "revolutionary", "AI-powered" as decoration).
@@ -40,17 +46,15 @@ Senior-dev to senior-dev: concrete, dry, honest about scope. Pragmatic marketing
 
 ## Canonical patterns (use verbatim)
 
-- **Brand one-liner:** "Open-source tooling for JS/TS and AI agents."
-- **Home title / OG:** `Stainless Code — Open-source tooling for JS/TS and AI agents.`
-- **Site / OG / npm-style description:**
-  "Open-source TypeScript and JavaScript libraries with sharp contracts — tooling for modern apps and AI-agent workflows."
-- **Why principles (landing + About):** Sharp contracts. Independent libraries. Built for agents too.
-- **About description:** "Who Stainless Code is, how we ship open-source libraries, and where product docs live — without a platform pitch."
-- **Product capacity one-liners** (cards / product-index tables only) — prefer each product's `llms.txt` blurb (first sentence), thinned only if the hub card needs it:
-  - **Codemap:** "Local SQLite index for agents — SQL and recipes instead of scanning the tree." ([llms.txt](https://stainless-code.com/codemap/llms.txt) full blurb is longer)
-  - **Persist:** "Any store, any storage — one middleware, no hydrate flash."
-  - **Layers:** "Headless modal/dialog/drawer/popover/toast manager — open any layer from anywhere." ([llms.txt](https://stainless-code.com/layers/llms.txt))
-  - **Lossless:** "Lossless context management for coding agents — aged history becomes summary pointers, every message stays verbatim and searchable." ([llms.txt](https://stainless-code.com/lossless/llms.txt))
+- **Brand one-liner:** "Open-source tools for developers and their agents."
+- **Home H1:** "Questions you keep asking"
+- **Home title / OG:** `Stainless Code: tools for developers and their agents` (`COMPANY.tagline`)
+- **Site / OG / npm-style description** (`COMPANY.description`):
+  "Open-source tools for developers and their agents. Each one answers a question you keep asking, like who calls this function or can this merge."
+- **Why principles (landing + About):** Yours to run. One at a time. Agents can read it.
+- **Public word for the products:** "tools". "Library" only where a page is about one that is.
+- **Product signature:** "by Stainless Code", next to the mark wherever images work, as plain text elsewhere (terminals, npm). Outlined files: `public/brand/by-stainless-code.svg` (light) and `by-stainless-code-dark.svg`.
+- **Product copy** lives in `pages/_home/products.ts`. Don’t paste `llms.txt` blurbs here: they are written for people already in the docs.
 
 ## Verify
 

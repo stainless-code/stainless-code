@@ -1,14 +1,17 @@
 ---
-import PageLayout from "../components/blume/PageLayout.astro";
 import data from "blume:data";
+
 import Footer from "../components/blume/Footer.astro";
+import PageLayout from "../components/blume/PageLayout.astro";
+import { COMPANY } from "../components/company.ts";
+import OrganizationJsonLd from "../components/seo/OrganizationJsonLd.astro";
 import FinalCta from "./_home/FinalCta.astro";
 import Hero from "./_home/Hero.astro";
 import Principles from "./_home/Principles.astro";
 import Products from "./_home/Products.astro";
 
 const { config } = data;
-const pageTitle = `${config.title} — Open-source tooling for JS/TS and AI agents.`;
+const pageTitle = `${config.title}: ${COMPANY.tagline}`;
 ---
 
 <PageLayout
@@ -27,22 +30,12 @@ const pageTitle = `${config.title} — Open-source tooling for JS/TS and AI agen
   themeMode={config.theme.mode}
   x={config.x}
 >
+  <OrganizationJsonLd />
   <Hero />
-  <div class="grid gap-16 py-20 sm:py-24 lg:gap-24 xl:gap-32">
+  <div class="sc-sheet sc-sections grid gap-24 pt-24">
     <Principles />
     <Products />
+    <FinalCta />
   </div>
-  <FinalCta />
-  <Footer
-    navigation={data.navigation}
-    site={{ description: config.description, title: config.title }}
-    slot="footer"
-    ui={data.ui}
-  />
+  <Footer slot="footer" wordmark={false} />
 </PageLayout>
-
-<style>
-  :global(header[data-blume-header]) {
-    padding-inline: max(1.5rem, calc((100vw - 72.5rem) / 2));
-  }
-</style>

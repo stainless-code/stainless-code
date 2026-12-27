@@ -4,95 +4,86 @@ import { EXPERIENCE_ENTRIES, logoToneClass } from "../experience";
 ---
 
 <div class="experience-entries not-prose my-6 space-y-4">
-  {
-    EXPERIENCE_ENTRIES.map((entry) => (
-      <article
-        class="rounded-blume border border-border p-4"
-        id={entry.id}
-      >
-        <header class="flex items-center gap-3">
-          <span
-            class="flex size-9 shrink-0 items-center justify-center rounded-blume border border-border bg-background p-1"
-          >
-            <img
-              alt=""
-              aria-hidden="true"
-              class:list={[
-                "max-h-full max-w-full object-contain",
-                logoToneClass(entry.logoTone),
-              ]}
-              height="28"
-              src={entry.logo}
-              width="28"
-            />
-          </span>
-          <div class="min-w-0 flex-1">
-            <h2>
+  {EXPERIENCE_ENTRIES.map((entry) => (
+    <article class="sc-plate p-5 sm:p-6" id={entry.id}>
+      <header class="flex items-center gap-3">
+        <span class="flex size-11 shrink-0 items-center justify-center rounded-blume border border-border bg-background p-1">
+          <img
+            alt=""
+            aria-hidden="true"
+            class:list={[
+              "max-h-full max-w-full object-contain",
+              logoToneClass(entry.logoTone),
+            ]}
+            height="28"
+            src={entry.logo}
+            width="28"
+          />
+        </span>
+        <div class="min-w-0 flex-1">
+          <h2>
+            <a
+              class="text-inherit no-underline hover:underline"
+              href={entry.href}
+              rel="noreferrer"
+              target="_blank"
+            >
+              {entry.name}
+            </a>
+          </h2>
+          <p>{entry.meta}</p>
+        </div>
+      </header>
+
+      {entry.body.map((paragraph) => (
+        <p>{paragraph}</p>
+      ))}
+
+      {entry.roles && (
+        <ol class="list-decimal space-y-1 ps-5">
+          {entry.roles.map((role) => (
+            <li>
+              <span class="font-medium text-foreground">{role.title}</span>
+              {" · "}
+              {role.dates}
+            </li>
+          ))}
+        </ol>
+      )}
+
+      {entry.related && entry.related.length > 0 && (
+        <ul class="flex flex-wrap gap-2">
+          {entry.related.map((link) => (
+            <li>
               <a
-                class="text-inherit no-underline hover:underline"
-                href={entry.href}
+                class="inline-flex items-center gap-2 rounded-blume border border-border px-2.5 py-1 text-foreground transition-colors hover:border-foreground"
+                href={link.href}
                 rel="noreferrer"
                 target="_blank"
               >
-                {entry.name}
+                {link.logo && (
+                  <span class="flex size-4 shrink-0 items-center justify-center">
+                    <img
+                      alt=""
+                      aria-hidden="true"
+                      class:list={[
+                        "max-h-full max-w-full object-contain",
+                        logoToneClass(link.logoTone),
+                      ]}
+                      height="16"
+                      src={link.logo}
+                      width="16"
+                    />
+                  </span>
+                )}
+                {link.label}
               </a>
-            </h2>
-            <p>{entry.meta}</p>
-          </div>
-        </header>
-
-        {entry.body.map((paragraph) => <p>{paragraph}</p>)}
-
-        {
-          entry.roles && (
-            <ol class="list-decimal space-y-1 ps-5">
-              {entry.roles.map((role) => (
-                <li>
-                  <span class="font-medium text-foreground">{role.title}</span>
-                  {" — "}
-                  {role.dates}
-                </li>
-              ))}
-            </ol>
-          )
-        }
-
-        {
-          entry.related && entry.related.length > 0 && (
-            <ul class="flex flex-wrap gap-2">
-              {entry.related.map((link) => (
-                <li>
-                  <a
-                    class="inline-flex items-center gap-2 rounded-blume border border-border px-2.5 py-1 text-foreground transition-colors hover:border-foreground"
-                    href={link.href}
-                    rel="noreferrer"
-                    target="_blank"
-                  >
-                    {link.logo && (
-                      <span class="flex size-4 shrink-0 items-center justify-center">
-                        <img
-                          alt=""
-                          aria-hidden="true"
-                          class:list={[
-                            "max-h-full max-w-full object-contain",
-                            logoToneClass(link.logoTone),
-                          ]}
-                          height="16"
-                          src={link.logo}
-                          width="16"
-                        />
-                      </span>
-                    )}
-                    {link.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          )
-        }
-      </article>
-    ))
-  }
+            </li>
+          ))}
+        </ul>
+      )}
+    </article>
+  ))}
 </div>
 
 <style>
@@ -104,25 +95,26 @@ import { EXPERIENCE_ENTRIES, logoToneClass } from "../experience";
   }
 
   .experience-entries article > header h2 {
-    font-size: 0.875rem;
-    font-weight: 500;
-    line-height: 1.25;
-    letter-spacing: -0.01em;
+    font-size: 1.375rem;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.025em;
   }
 
   .experience-entries article > header p {
-    margin-top: 0.125rem;
+    margin-top: 0.25rem;
+    font-family: var(--blume-font-mono);
     font-size: 0.75rem;
-    line-height: 1.35;
+    line-height: 1.45;
     color: var(--blume-muted-foreground);
   }
 
   .experience-entries article > p,
   .experience-entries article > ol {
     margin-top: 1rem;
-    font-size: 0.8125rem;
+    font-size: 1rem;
     line-height: 1.5;
-    color: var(--blume-muted-foreground);
+    color: var(--sc-label-strong);
   }
 
   .experience-entries article > ul {
