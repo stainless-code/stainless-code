@@ -1,7 +1,7 @@
 {
   "name": "Stainless Code",
   "short_name": "Stainless Code",
-  "description": "Open-source TypeScript and JavaScript libraries with sharp contracts — tooling for modern apps and AI-agent workflows.",
+  "description": "Open-source tools for developers and their agents. Each one answers a question you keep asking, like who calls this function or can this merge.",
   "icons": [
     {
       "src": "/web-app-manifest-192x192.png",
@@ -16,7 +16,7 @@
       "purpose": "maskable"
     }
   ],
-  "theme_color": "#3f3f46",
-  "background_color": "#fafafa",
+  "theme_color": "#ededea",
+  "background_color": "#ededea",
   "display": "standalone"
 }

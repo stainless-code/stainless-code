@@ -1,42 +1,16 @@
 ---
-import IconSprite from "blume/components/layout/IconSprite.astro";
-import { createIconSprite } from "blume/components/icon-sprite.ts";
-import type {
-  BlumeBanner,
-  BlumeClientData,
-  BlumeDataConfig,
-  BlumeFavicon,
-  BlumeLogo,
-  DiscoveryHeadLinks,
-} from "blume/core/data.ts";
-import data from "blume:data";
-import { EN_UI } from "blume/core/i18n-ui.ts";
-import type { UIStrings } from "blume/core/i18n-ui.ts";
-import { NEW_TAB_HINT_ID } from "blume/core/new-tab.ts";
-import type { FontHead } from "blume/theme/fonts.ts";
-import type { LocaleSwitchOption, Navigation } from "blume/core/types.ts";
-import {
-  OG_IMAGE_HEIGHT,
-  OG_IMAGE_TYPE,
-  OG_IMAGE_WIDTH,
-} from "../../node_modules/blume/src/og/dimensions.ts";
-import { buildStructuredData } from "../../node_modules/blume/src/seo/jsonld.ts";
-import { normalizeXHandle } from "../../node_modules/blume/src/seo/x-handle.ts";
-import Icon from "blume/components/Icon.astro";
-import { stripBase, withBase, withMountedBase } from "blume/components/islands/base-path.ts";
-import { routeSetFor } from "blume/core/locale-links.ts";
-import {
-  browserLanguageTargets,
-  LOCALE_REDIRECT_SCRIPT,
-} from "blume/components/layout/locale-redirect.ts";
-import { pageDirection, pageLocale } from "blume/components/layout/page-locale.ts";
-import { searchLocaleFor } from "blume/components/layout/search-locale.ts";
-import "blume:theme";
 import { ClientRouter } from "astro:transitions";
+import { createIconSprite } from "blume/components/icon-sprite.ts";
+import {
+  deployBase,
+  stripBase,
+  withBase,
+  withMountedBase,
+} from "blume/components/islands/base-path.ts";
 import Analytics from "blume/components/layout/Analytics.astro";
+import Banner from "blume/components/layout/Banner.astro";
 import ConsentBanner from "blume/components/layout/ConsentBanner.astro";
 import ConsentHead from "blume/components/layout/ConsentHead.astro";
-import Banner from "blume/components/layout/Banner.astro";
 import DiscoveryLinks from "blume/components/layout/DiscoveryLinks.astro";
 import Favicon from "blume/components/layout/Favicon.astro";
 import Fonts from "blume/components/layout/Fonts.astro";
@@ -45,13 +19,54 @@ import {
   SWAP_STYLESHEET_INIT_SCRIPT,
   THEME_INIT_SCRIPT,
 } from "blume/components/layout/head-scripts.ts";
-import Header from "./Header.astro";
-import { currentTabForRoute } from "blume/components/layout/nav-utils.ts";
-import NavTabMenu from "blume/components/layout/NavTabMenu.astro";
-import DrawerSwitchers from "blume/components/layout/DrawerSwitchers.astro";
+import IconSprite from "blume/components/layout/IconSprite.astro";
+import {
+  browserLanguageTargets,
+  LOCALE_REDIRECT_SCRIPT,
+} from "blume/components/layout/locale-redirect.ts";
+import {
+  pageDirection,
+  pageLocale,
+} from "blume/components/layout/page-locale.ts";
+import { searchLocaleFor } from "blume/components/layout/search-locale.ts";
 import SiteFooter from "blume/components/layout/SiteFooter.astro";
 import SiteMetatags from "blume/components/layout/SiteMetatags.astro";
+import ThirdPartyNotices from "blume/components/layout/ThirdPartyNotices.astro";
 import WebMcp from "blume/components/layout/WebMcp.astro";
+import "blume:theme";
+import type {
+  BlumeBanner,
+  BlumeClientData,
+  BlumeDataConfig,
+  BlumeFavicon,
+  BlumeLogo,
+  DiscoveryHeadLinks,
+} from "blume/core/data.ts";
+import { EN_UI } from "blume/core/i18n-ui.ts";
+import type { UIStrings } from "blume/core/i18n-ui.ts";
+import { routeSetFor } from "blume/core/locale-links.ts";
+import { resolveLocalizable } from "blume/core/localizable.ts";
+import { NEW_TAB_HINT_ID } from "blume/core/new-tab.ts";
+import type { LocaleSwitchOption, Navigation } from "blume/core/types.ts";
+import type { FontHead } from "blume/theme/fonts.ts";
+import data from "blume:data";
+
+import {
+  OG_IMAGE_HEIGHT,
+  OG_IMAGE_TYPE,
+  OG_IMAGE_WIDTH,
+} from "../../node_modules/blume/src/og/dimensions.ts";
+import {
+  buildStructuredData,
+  toIso,
+} from "../../node_modules/blume/src/seo/jsonld.ts";
+import {
+  customMirrorName,
+  ogTypeFor,
+} from "../../node_modules/blume/src/seo/page-kind.ts";
+import { normalizeXHandle } from "../../node_modules/blume/src/seo/x-handle.ts";
+import Header from "./Header.astro";
+import MobileMenu from "./MobileMenu.astro";
 
 interface Props {
   site: { title: string; description?: string };
@@ -75,6 +90,38 @@ interface Props {
   canonical?: string | null;
   structuredDataEnabled?: boolean;
   lastModified?: string | Date | null;
+  /**
+   * When the page was first published, emitted as the JSON-LD
+   * `datePublished` and, on an article, `article:published_time`.
+   */
+  published?: string | Date | null;
+  /**
+   * The page's content type, as a content page's front matter `type` names
+   * it. `"blog"` and `"changelog"` make it an article: `og:type: article`
+   * with `article:published_time`/`article:modified_time`, and a
+   * `BlogPosting`/`TechArticle` JSON-LD node.
+   */
+  pageType?: string;
+  /**
+   * The schema.org `@type` of the page's JSON-LD node (`"WebPage"`,
+   * `"CollectionPage"`, …), in place of the one `pageType` picks — a landing
+   * or index page isn't an article.
+   */
+  structuredDataType?: string;
+  /**
+   * The agent surfaces, as a content page's front matter `ai` sets them.
+   * `exclude: true` keeps the page out of its Markdown copy, `llms.txt`, and
+   * `llms-full.txt`: the page's `<main>` is marked web-only, which is what
+   * the build reads back (see `ai/built-pages.ts`).
+   */
+  ai?: { exclude?: boolean };
+  /**
+   * Which agent-discovery resources exist, advertised as `describedby` head
+   * links plus the AI Catalog/ARD pair — the same `DiscoveryLinks` partial
+   * RootLayout renders. A custom page gets this from the `blume:data` snapshot
+   * without wiring anything up; pass it to override, or `null` to drop the
+   * links.
+   */
   discovery?: DiscoveryHeadLinks | null;
   x?: { creator?: string; handle?: string };
   noindex?: boolean;
@@ -107,6 +154,10 @@ const {
   canonical,
   structuredDataEnabled,
   lastModified,
+  published,
+  pageType,
+  structuredDataType,
+  ai,
   discovery = data.config.discovery,
   x,
   noindex,
@@ -134,17 +185,28 @@ const description = page?.description ?? site.description;
 // deployment base stripped, not to `/`: a non-root page that copies the
 // homepage example would otherwise claim the homepage's canonical, OG card,
 // and `/index.md` mirror. `trailingSlash: "never"` keeps the pathname bare.
-const route =
-  page?.route ??
-  stripBase(import.meta.env.BASE_URL ?? "/", Astro.url.pathname);
-const activeTab = currentTabForRoute(navigation.tabs, route, navigation.root);
+const route = page?.route ?? stripBase(deployBase(), Astro.url.pathname);
 
-// A custom page has no raw-Markdown mirror — except the homepage: `/index.md`
-// always exists (see `markdownRoutePaths`; a landing page gets the synthesized
-// llms.txt index), and the homepage HTTP `Link` header already advertises it,
-// so the head is its HTML counterpart on hosts that can't set that header.
-// Advertising a mirror for any other custom route would 404.
-const markdownMirror = route === "/" ? withMountedBase("/index.md") : null;
+// The page's Markdown copy, advertised as a `text/markdown` alternate. The
+// homepage's `/index.md` always exists (see `markdownRoutePaths`; a landing
+// page gets the synthesized llms.txt index). Any other static page the build
+// reads back gets a copy at `<route>.md`, converted from the `<main>` it
+// renders (see `ai/built-pages.ts`) — the same pages `customMirrorName` names.
+const aiExcluded = ai?.exclude === true;
+const mirrorName = customMirrorName({
+  dynamic: Astro.routePattern.includes("["),
+  excluded: aiExcluded,
+  noindex: noindex === true,
+  route,
+});
+const markdownMirror = mirrorName
+  ? withMountedBase(`${encodeURI(mirrorName)}.md`)
+  : null;
+// Dated writing (a blog post, a changelog entry) is an article, with its
+// timestamps; anything else is a website, as RootLayout decides.
+const ogType = ogTypeFor(pageType);
+const articlePublished = ogType === "article" ? toIso(published) : undefined;
+const articleModified = ogType === "article" ? toIso(lastModified) : undefined;
 
 // Derive canonical + og:image from the site URL the same way the catch-all does
 // for content pages, so a custom page gets both for free. The matching OG card
@@ -167,14 +229,32 @@ const resolvedCanonical =
   (siteBase
     ? `${siteBase}${basedRoute === "/" ? "/" : encodeURI(basedRoute)}`
     : null);
+// An explicit `ogImage` wins, then the site's default image for this locale. A
+// root-relative path (e.g. an image dropped in `public/`) is served under the
+// deployment base and resolved against the site URL so crawlers get an
+// absolute `og:image`; an already-absolute URL passes through untouched.
+// Otherwise fall back to the generated OG card for this route.
 const absolutizeOgImage = (value: string): string =>
-  value.startsWith("/") && siteBase ? `${siteBase}${withBase(value)}` : value;
-const resolvedOgImage = ogImage
-  ? absolutizeOgImage(ogImage)
+  value.startsWith("/") ? `${siteBase ?? ""}${withBase(value)}` : value;
+const selectedOgImage =
+  ogImage ??
+  (data.config.og.image &&
+    resolveLocalizable(
+      data.config.og.image,
+      locale,
+      data.config.i18n?.defaultLocale,
+    ));
+const resolvedOgImage = selectedOgImage
+  ? absolutizeOgImage(selectedOgImage)
   : ogEnabled && ogCardGenerated && siteBase
     ? `${siteBase}${encodeURI(withMountedBase(`/og/${ogSlug}.png`))}`
     : null;
-const ogGenerated = !ogImage && Boolean(resolvedOgImage);
+// Only the generated card has a known size and format, so its dimensions are
+// declared for crawlers; any other image could be any size. The size and alt
+// props describe the page's own `ogImage`, never the site default.
+const ogGenerated = !selectedOgImage && Boolean(resolvedOgImage);
+// A page with no image still gets a card on X — the compact `summary` variant
+// — rather than rendering as a bare link.
 const twitterCard = resolvedOgImage ? "summary_large_image" : "summary";
 const xSite = normalizeXHandle(x?.handle);
 const xCreator = normalizeXHandle(x?.creator);
@@ -183,17 +263,22 @@ const structuredData =
   structuredDataEnabled === false || noindex
     ? null
     : buildStructuredData({
-      base: import.meta.env.BASE_URL,
-      breadcrumbs: [],
-      description,
-      identity: data.config.identity,
-      locale,
-      modified: lastModified,
-      route,
-      siteName: site.title,
-      siteUrl: siteUrl ?? null,
-      title: pageTitle,
-    });
+        base: deployBase(),
+        breadcrumbs: [],
+        description,
+        identity: data.config.identity,
+        jsonLd: data.config.jsonLd,
+        image: resolvedOgImage,
+        locale,
+        modified: lastModified,
+        pageType,
+        published,
+        route,
+        schemaType: structuredDataType,
+        siteName: site.title,
+        siteUrl: siteUrl ?? null,
+        title: pageTitle,
+      });
 const structuredDataJson = structuredData
   ? JSON.stringify(structuredData).replaceAll("<", "\\u003c")
   : null;
@@ -214,8 +299,8 @@ const localeRedirect = localeTargets
         Object.entries(localeTargets).map(([code, path]) => [
           code,
           withMountedBase(path),
-        ])
-      )
+        ]),
+      ),
     )
   : null;
 ---
@@ -225,16 +310,14 @@ const localeRedirect = localeTargets
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    {
-      localeRedirect && (
-        <script
-          data-default={data.config.i18n?.defaultLocale}
-          data-targets={localeRedirect}
-          is:inline
-          set:html={LOCALE_REDIRECT_SCRIPT}
-        />
-      )
-    }
+    {localeRedirect && (
+      <script
+        data-default={data.config.i18n?.defaultLocale}
+        data-targets={localeRedirect}
+        is:inline
+        set:html={LOCALE_REDIRECT_SCRIPT}
+      />
+    )}
     <ClientRouter />
     <script is:inline set:html={SWAP_STYLESHEET_INIT_SCRIPT} />
     <title>{pageTitle}</title>
@@ -247,49 +330,55 @@ const localeRedirect = localeTargets
     )}
     {noindex && <meta content="noindex" name="robots" />}
     {description && <meta content={description} name="description" />}
-    <meta content="website" property="og:type" />
+    <meta content={ogType} property="og:type" />
     <meta content={site.title} property="og:site_name" />
     <meta content={pageTitle} property="og:title" />
     {description && <meta content={description} property="og:description" />}
-    {resolvedCanonical && <meta content={resolvedCanonical} property="og:url" />}
-    {
-      resolvedOgImage && (
-        <>
-          <meta content={resolvedOgImage} property="og:image" />
-          {ogGenerated && (
-            <>
-              <meta content={OG_IMAGE_TYPE} property="og:image:type" />
-              <meta content={String(OG_IMAGE_WIDTH)} property="og:image:width" />
-              <meta
-                content={String(OG_IMAGE_HEIGHT)}
-                property="og:image:height"
-              />
-              <meta content={pageTitle} property="og:image:alt" />
-            </>
-          )}
-          {!ogGenerated && ogImageSize && (
-            <>
-              <meta
-                content={String(ogImageSize.width)}
-                property="og:image:width"
-              />
-              <meta
-                content={String(ogImageSize.height)}
-                property="og:image:height"
-              />
-            </>
-          )}
-          {!ogGenerated && ogImageAlt && (
-            <meta content={ogImageAlt} property="og:image:alt" />
-          )}
-          <meta content={resolvedOgImage} name="twitter:image" />
-          {ogGenerated && <meta content={pageTitle} name="twitter:image:alt" />}
-          {!ogGenerated && ogImageAlt && (
-            <meta content={ogImageAlt} name="twitter:image:alt" />
-          )}
-        </>
-      )
-    }
+    {resolvedCanonical && (
+      <meta content={resolvedCanonical} property="og:url" />
+    )}
+    {articlePublished && (
+      <meta content={articlePublished} property="article:published_time" />
+    )}
+    {articleModified && (
+      <meta content={articleModified} property="article:modified_time" />
+    )}
+    {resolvedOgImage && (
+      <>
+        <meta content={resolvedOgImage} property="og:image" />
+        {ogGenerated && (
+          <>
+            <meta content={OG_IMAGE_TYPE} property="og:image:type" />
+            <meta content={String(OG_IMAGE_WIDTH)} property="og:image:width" />
+            <meta
+              content={String(OG_IMAGE_HEIGHT)}
+              property="og:image:height"
+            />
+            <meta content={pageTitle} property="og:image:alt" />
+          </>
+        )}
+        {ogImage && ogImageSize && (
+          <>
+            <meta
+              content={String(ogImageSize.width)}
+              property="og:image:width"
+            />
+            <meta
+              content={String(ogImageSize.height)}
+              property="og:image:height"
+            />
+          </>
+        )}
+        {ogImage && ogImageAlt && (
+          <meta content={ogImageAlt} property="og:image:alt" />
+        )}
+        <meta content={resolvedOgImage} name="twitter:image" />
+        {ogGenerated && <meta content={pageTitle} name="twitter:image:alt" />}
+        {ogImage && ogImageAlt && (
+          <meta content={ogImageAlt} name="twitter:image:alt" />
+        )}
+      </>
+    )}
     <meta content={twitterCard} name="twitter:card" />
     <meta content={pageTitle} name="twitter:title" />
     {description && <meta content={description} name="twitter:description" />}
@@ -297,30 +386,39 @@ const localeRedirect = localeTargets
     {xCreator && <meta content={xCreator} name="twitter:creator" />}
     <SiteMetatags tags={data.config.metatags} />
     <DiscoveryLinks discovery={discovery} markdownMirror={markdownMirror} />
-    {
-      structuredDataJson && (
-        <script
-          is:inline
-          set:html={structuredDataJson}
-          type="application/ld+json"
-        />
-      )
-    }
-    {
-      bannerKey && (
-        <script data-key={bannerKey} is:inline set:html={BANNER_INIT_SCRIPT} />
-      )
-    }
-    <script data-mode={themeMode} is:inline set:html={THEME_INIT_SCRIPT} />
+    {structuredDataJson && (
+      <script
+        is:inline
+        set:html={structuredDataJson}
+        type="application/ld+json"
+      />
+    )}
+    {/* The page's own head tags: a feed's `alternate` link, its own JSON-LD,
+        a preload. */}
+    <slot name="head" />
+    {bannerKey && (
+      <script data-key={bannerKey} is:inline set:html={BANNER_INIT_SCRIPT} />
+    )}
+    <script
+      data-fixed={data.config.theme.toggle ? undefined : ""}
+      data-mode={themeMode}
+      is:inline
+      set:html={THEME_INIT_SCRIPT}
+    />
     {consent && <ConsentHead consent={consent} />}
     <Analytics analytics={analytics} />
+    <ThirdPartyNotices />
   </head>
   <body class="bg-background font-sans text-foreground antialiased">
     <a
       class="absolute start-[-999px] top-0 z-[100] bg-accent px-4 py-2 text-accent-foreground focus:start-0"
-      href="#blume-content">{strings.page.skipToContent}</a
+      href="#blume-content"
     >
-    <span hidden id={NEW_TAB_HINT_ID}>{navStrings.opensInNewTab}</span>
+      {strings.page.skipToContent}
+    </a>
+    <span hidden id={NEW_TAB_HINT_ID}>
+      {navStrings.opensInNewTab}
+    </span>
     <Banner banner={banner} locale={locale} strings={strings.banner} />
     <Header
       assistantEnabled={assistantEnabled}
@@ -339,32 +437,32 @@ const localeRedirect = localeTargets
       switcherStrings={strings.languageSwitcher}
       transparent={transparentHeader}
     />
-    <main id="blume-content"><slot /></main>
-    {
-      Astro.slots.has("footer") ? (
-        <slot name="footer" />
-      ) : (
-        <SiteFooter
-          footer={data.config.footer}
-          locale={locale}
-          navigation={navigation}
-          ui={strings}
-        />
-      )
-    }
+    <main
+      data-blume-visibility={aiExcluded ? "web" : undefined}
+      id="blume-content"
+    >
+      <slot />
+    </main>
+    {Astro.slots.has("footer") ? (
+      <slot name="footer" />
+    ) : (
+      <SiteFooter
+        footer={data.config.footer}
+        locale={locale}
+        navigation={navigation}
+        ui={strings}
+      />
+    )}
     <WebMcp />
-    {
-      consent?.kind === "native" && (
-        <ConsentBanner
-          policy={consent.options.policy}
-          strings={strings.consent}
-        />
-      )
-    }
+    {consent?.kind === "native" && (
+      <ConsentBanner
+        policy={consent.options.policy}
+        strings={strings.consent}
+      />
+    )}
     {
       // Mobile nav for chrome-only pages: the header's inline tab bar is hidden
-      // below `lg` and there's no sidebar drawer, so surface the tabs in a
-      // slide-in drawer instead. It reuses the header's `data-blume-nav-toggle`
+      // below `lg` and there's no sidebar drawer, so render the menu sheet here. It reuses the header's `data-blume-nav-toggle`
       // machinery (drawer top, scroll lock, resize-close) — the hamburger button
       // lives in the header; this is the panel it opens.
       navigation.tabs.length > 0 && (
@@ -375,38 +473,8 @@ const localeRedirect = localeTargets
             data-blume-nav-drawer
             id="blume-nav-drawer"
           >
-            <DrawerSwitchers
-              localeSwitch={localeSwitch}
-              route={route}
-              selectors={navigation.selectors}
-              switcherStrings={strings.languageSwitcher}
-            />
             <nav aria-label={navStrings.sections}>
-              <ul class="m-0 list-none p-0">
-                {navigation.tabs.map((tab) => (
-                  <li>
-                    {tab.items && tab.items.length > 0 ? (
-                      <NavTabMenu
-                        active={tab === activeTab}
-                        route={route}
-                        tab={tab}
-                        variant="drawer"
-                      />
-                    ) : (
-                      <a
-                        aria-current={tab === activeTab ? "page" : undefined}
-                        class="flex items-center gap-2 rounded-[0.65rem] px-2.5 py-1.5 font-medium text-muted-foreground text-sm transition-colors hover:bg-muted hover:text-foreground aria-[current=page]:bg-muted aria-[current=page]:text-foreground"
-                        href={withMountedBase(tab.href ?? tab.path)}
-                      >
-                        {tab.icon && (
-                          <Icon class="shrink-0" name={tab.icon} size={14} />
-                        )}
-                        <span class="flex-1 truncate">{tab.label}</span>
-                      </a>
-                    )}
-                  </li>
-                ))}
-              </ul>
+              <MobileMenu currentRoute={route} />
             </nav>
           </aside>
           <button
@@ -418,22 +486,20 @@ const localeRedirect = localeTargets
         </>
       )
     }
-    {
-      clientDataJson && (
-        <script
-          id="blume-client-data"
-          is:inline
-          set:html={clientDataJson}
-          type="application/json"
-        />
-      )
-    }
+    {clientDataJson && (
+      <script
+        id="blume-client-data"
+        is:inline
+        set:html={clientDataJson}
+        type="application/json"
+      />
+    )}
     <script>
       import { syncDrawerInert } from "blume/components/layout/drawer-inert.ts";
       import "blume/components/layout/hydration-hint.ts";
 
       syncDrawerInert();
     </script>
-  <IconSprite />
+    <IconSprite />
   </body>
 </html>

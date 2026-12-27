@@ -1,0 +1,546 @@
+---
+/**
+ * The tool selector. Keys drive one screen: every screen is in the
+ * HTML and stacked in one grid cell, so it works for crawlers and without
+ * scripts, and switching never shifts the layout.
+ */
+import PixelGlyph from "../../components/panel/PixelGlyph.astro";
+import SteelPanel from "../../components/panel/SteelPanel.astro";
+import { PRODUCTS } from "./products.ts";
+---
+
+<SteelPanel
+  class="library-panel"
+  engraving={["SC—01", "Stainless Code · Open source · MIT"]}
+  label="Tool selector"
+>
+  <div class="screens">
+    {PRODUCTS.map((product, index) => (
+      <div
+        aria-labelledby={`key-${product.icon}`}
+        class="screen"
+        data-active={index === 0 ? "" : undefined}
+        data-screen={product.icon}
+        id={`screen-${product.icon}`}
+        role="tabpanel"
+        style={`--accent: var(--sc-${product.icon})`}
+      >
+        <p class="readout">{product.kind}</p>
+        <h2>
+          {product.question} <span>{product.name}</span>
+        </h2>
+        <p>{product.detail}</p>
+        <div class="command">
+          <button
+            aria-label={`Copy install command: ${product.command}`}
+            data-copy={product.command}
+            type="button"
+          >
+            <span aria-hidden="true" class="prompt">
+              $
+            </span>
+            <code>{product.command}</code>
+            <span aria-hidden="true" class="copy-state" data-copy-state>
+              copy
+            </span>
+          </button>
+          <a href={product.href}>Docs ↗</a>
+        </div>
+      </div>
+    ))}
+  </div>
+
+  <div aria-label="Tools" class="keys" role="tablist">
+    {PRODUCTS.map((product, index) => (
+      <button
+        aria-controls={`screen-${product.icon}`}
+        aria-selected={index === 0 ? "true" : "false"}
+        class="key"
+        data-key={product.icon}
+        id={`key-${product.icon}`}
+        role="tab"
+        style={`--accent: var(--sc-${product.icon})`}
+        tabindex={index === 0 ? 0 : -1}
+        type="button"
+      >
+        <span aria-hidden="true" class="well">
+          <span class="glass">
+            <svg class="trace" preserveAspectRatio="none" viewBox="0 0 24 24">
+              <path data-key-trace />
+            </svg>
+            <span class="spec">
+              <span class="led" />
+              <span>{product.code}</span>
+            </span>
+            <span class="glyph">
+              <PixelGlyph rows={product.glyph} />
+            </span>
+            <span class="spec">
+              <span>{product.spec}</span>
+            </span>
+          </span>
+        </span>
+        <span class="label">
+          <span class="name">{product.name}</span>
+          <span class="kind">{product.kind}</span>
+        </span>
+      </button>
+    ))}
+  </div>
+  <p aria-live="polite" class="sr-only" data-copy-announce></p>
+</SteelPanel>
+
+<style>
+  /* Global: the class lands on SteelPanel's own root. */
+  :global(.library-panel) {
+    width: 100%;
+    max-width: 56rem;
+  }
+
+  .screens {
+    position: relative;
+    display: grid;
+    border-radius: 1rem;
+    background: var(--sc-screen);
+    box-shadow: var(--sc-screen-shadow);
+    color: #ededea;
+  }
+
+  .screen {
+    grid-area: 1 / 1;
+    display: flex;
+    flex-direction: column;
+    gap: 0.625rem;
+    padding: 1.125rem 1.375rem;
+  }
+
+  /* `visibility`, not `display`: hidden screens still hold the tallest height. */
+  .screen:not([data-active]) {
+    visibility: hidden;
+  }
+
+  .screen .readout {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: #a3a39e;
+    font-family: var(--blume-font-mono);
+    font-size: 0.6875rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .readout::before {
+    content: "";
+    width: 1.5rem;
+    height: 4px;
+    border-radius: 2px;
+    background: var(--accent);
+  }
+
+  .screen h2 {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 0.625rem;
+    margin: 0;
+    font-size: 2.125rem;
+    font-weight: 800;
+    letter-spacing: -0.035em;
+    line-height: 1.1;
+  }
+
+  .screen h2 span {
+    color: #757571;
+  }
+
+  .screen p {
+    max-width: 32.5rem;
+    margin: 0;
+    color: #b5b5b0;
+    font-size: 0.875rem;
+    line-height: 1.45;
+  }
+
+  .command {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-top: auto;
+    font-family: var(--blume-font-mono);
+    font-size: 0.78125rem;
+  }
+
+  .command button {
+    display: flex;
+    align-items: baseline;
+    gap: 0.5rem;
+    padding: 0.25rem 0;
+    text-align: start;
+  }
+
+  .command code {
+    font: inherit;
+    overflow-wrap: anywhere;
+  }
+
+  .prompt {
+    color: color-mix(in srgb, var(--accent) 80%, white);
+  }
+
+  .copy-state {
+    color: #a3a39e;
+    font-size: 0.6875rem;
+    opacity: 0;
+    transition: opacity 120ms ease;
+  }
+
+  .command button:is(:hover, :focus-visible) .copy-state,
+  .copy-state[data-copied] {
+    opacity: 1;
+  }
+
+  .command a {
+    flex: none;
+    padding-block: 0.25rem;
+    text-decoration: underline;
+    text-decoration-color: #757571;
+    text-underline-offset: 0.35em;
+    white-space: nowrap;
+  }
+
+  .command a:hover {
+    text-decoration-color: currentColor;
+  }
+
+  .screens :focus-visible {
+    outline-color: #ededea;
+  }
+
+  .keys {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 0.875rem;
+    margin-top: 1.125rem;
+  }
+
+  .key {
+    display: flex;
+    flex-direction: column;
+    gap: 0.625rem;
+    text-align: start;
+  }
+
+  .key:focus-visible {
+    outline-offset: 4px;
+    border-radius: 1.125rem;
+  }
+
+  .well {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1;
+    padding: 6px;
+    border-radius: 1.125rem;
+    background: var(--sc-well);
+    box-shadow: var(--sc-well-shadow);
+  }
+
+  .glass {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 100%;
+    padding: 0.625rem 0.6875rem;
+    border-radius: 0.8125rem;
+    overflow: hidden;
+    background: linear-gradient(135deg, #171716 0%, #121211 100%);
+    box-shadow:
+      inset 0 0 0 1px rgb(255 255 255 / 0.06),
+      inset 0 1px 2px rgb(0 0 0 / 0.5);
+    transition: transform 90ms ease;
+  }
+
+  .key:active .glass {
+    transform: scale(0.975);
+  }
+
+  /* The diagonal reflection. */
+  .glass::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: linear-gradient(
+      135deg,
+      rgb(255 255 255 / 0.055) 0%,
+      rgb(255 255 255 / 0.04) 42%,
+      transparent 42.4%
+    );
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.07);
+    pointer-events: none;
+  }
+
+  .trace {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  .trace path {
+    fill: none;
+    stroke: rgb(255 255 255 / 0.22);
+    stroke-width: 0.8;
+    stroke-dasharray: 0.8 0.2;
+  }
+
+  .spec {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: #8a8a85;
+    font-family: var(--blume-font-mono);
+    font-size: 0.59375rem;
+    letter-spacing: 0.08em;
+    line-height: 1;
+  }
+
+  .led {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #3a3a37;
+  }
+
+  .glyph {
+    position: relative;
+    display: block;
+    width: 60%;
+    margin-inline: auto;
+  }
+
+  .label {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding-inline-start: 2px;
+    font-size: 0.875rem;
+    white-space: nowrap;
+  }
+
+  .name {
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+
+  .kind {
+    color: var(--sc-label-strong);
+    font-weight: 500;
+  }
+
+  /* The selected key is the lit one, so the panel reads at rest and on touch. */
+  .key[aria-selected="true"] {
+    --pixel: var(--accent);
+  }
+
+  .key[aria-selected="true"] .glass {
+    box-shadow:
+      inset 0 0 0 1px color-mix(in srgb, var(--accent) 33%, transparent),
+      inset 0 1px 2px rgb(0 0 0 / 0.5),
+      0 0 18px -4px color-mix(in srgb, var(--accent) 40%, transparent);
+  }
+
+  .key[aria-selected="true"] .glyph {
+    filter: drop-shadow(
+      0 0 5px color-mix(in srgb, var(--accent) 45%, transparent)
+    );
+  }
+
+  .key[aria-selected="true"] .led {
+    background: var(--accent);
+    box-shadow:
+      0 0 0 2px color-mix(in srgb, var(--accent) 20%, transparent),
+      0 0 10px var(--accent);
+  }
+
+  .key[aria-selected="true"] .spec {
+    color: #d8d8d3;
+  }
+
+  @media (max-width: 60rem) {
+    .kind {
+      display: none;
+    }
+  }
+
+  @media (max-width: 40rem) {
+    .screen {
+      padding: 1rem 1.125rem;
+    }
+
+    .screen h2 {
+      font-size: 1.75rem;
+    }
+
+    .command {
+      font-size: 0.71875rem;
+    }
+
+    .copy-state {
+      display: none;
+    }
+
+    .copy-state[data-copied] {
+      display: inline;
+    }
+
+    .keys {
+      gap: 0.5rem;
+    }
+
+    .well {
+      padding: 4px;
+      border-radius: 0.875rem;
+    }
+
+    .glass {
+      justify-content: center;
+      padding: 0;
+      border-radius: 0.625rem;
+    }
+
+    .spec {
+      display: none;
+    }
+
+    .glyph {
+      width: 66%;
+    }
+
+    .label {
+      justify-content: center;
+      padding: 0;
+      font-size: clamp(0.625rem, 3.1vw, 0.8125rem);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .key:active .glass {
+      transform: none;
+    }
+  }
+</style>
+
+<script>
+  import { startTrace } from "../../components/trace.ts";
+
+  const init = () => {
+    const panel = document.querySelector<HTMLElement>(".library-panel");
+    if (!panel || panel.dataset.ready !== undefined) {
+      return;
+    }
+    panel.dataset.ready = "";
+
+    const keys = [...panel.querySelectorAll<HTMLButtonElement>("[data-key]")];
+    const screens = [...panel.querySelectorAll<HTMLElement>("[data-screen]")];
+    let stopTrace: (() => void) | undefined;
+
+    const select = (key: HTMLButtonElement) => {
+      for (const other of keys) {
+        const active = other === key;
+        other.setAttribute("aria-selected", String(active));
+        other.tabIndex = active ? 0 : -1;
+      }
+      for (const screen of screens) {
+        screen.toggleAttribute(
+          "data-active",
+          screen.dataset.screen === key.dataset.key,
+        );
+      }
+    };
+
+    const trace = (key: HTMLButtonElement) => {
+      stopTrace?.();
+      const path = key.querySelector<SVGPathElement>("[data-key-trace]");
+      if (!path || matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        return;
+      }
+      const row = 1 + Math.floor(Math.random() * 2);
+      stopTrace = startTrace(path, {
+        cell: 1,
+        length: 8,
+        speed: 12,
+        straight: 0.65,
+        start: Array.from({ length: 11 }, (_, i) => [i + 2, row] as const),
+        bounds: () => [24, 24],
+        // Keep off the glyph.
+        blocked: (x, y) => x >= 4 && x <= 19 && y >= 4 && y <= 19,
+      });
+    };
+
+    const hush = () => {
+      stopTrace?.();
+      stopTrace = undefined;
+    };
+
+    for (const [index, key] of keys.entries()) {
+      key.addEventListener("click", () => select(key));
+      key.addEventListener("focus", () => select(key));
+      key.addEventListener("pointerenter", (event) => {
+        if (event.pointerType === "mouse") {
+          select(key);
+          trace(key);
+        }
+      });
+      key.addEventListener("pointerleave", hush);
+      key.addEventListener("keydown", (event) => {
+        const target = {
+          ArrowRight: (index + 1) % keys.length,
+          ArrowLeft: (index - 1 + keys.length) % keys.length,
+          Home: 0,
+          End: keys.length - 1,
+        }[event.key];
+        if (target !== undefined) {
+          event.preventDefault();
+          keys[target]?.focus();
+        }
+      });
+    }
+
+    const announce = panel.querySelector("[data-copy-announce]");
+    for (const button of panel.querySelectorAll<HTMLButtonElement>(
+      "[data-copy]",
+    )) {
+      const state = button.querySelector<HTMLElement>("[data-copy-state]");
+      let timer = 0;
+      button.addEventListener("click", async () => {
+        let copied = true;
+        try {
+          await navigator.clipboard.writeText(button.dataset.copy ?? "");
+        } catch {
+          copied = false;
+        }
+        const message = copied ? "copied" : "copy failed";
+        if (announce) {
+          announce.textContent = message;
+        }
+        if (state) {
+          state.textContent = message;
+          state.dataset.copied = "";
+          clearTimeout(timer);
+          timer = window.setTimeout(() => {
+            state.textContent = "copy";
+            delete state.dataset.copied;
+          }, 1600);
+        }
+      });
+    }
+
+    document.addEventListener("astro:before-swap", hush, { once: true });
+  };
+
+  document.addEventListener("astro:page-load", init);
+</script>

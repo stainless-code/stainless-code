@@ -1,0 +1,101 @@
+---
+import { moduleNumber } from "../../pages/_home/products.ts";
+import { EXPERIENCE_ENTRIES } from "../experience.ts";
+---
+
+<ol class="not-prose">
+  {EXPERIENCE_ENTRIES.map((entry, index) => (
+    <li>
+      <span aria-hidden="true" class="sc-num">
+        {moduleNumber(index)}
+      </span>
+      <a href={`/experience#${entry.id}`}>
+        <strong>{entry.summary.name}</strong>
+        <span>{entry.summary.role}</span>
+      </a>
+      <span class="note">{entry.summary.note}</span>
+      <span class="dates">{entry.summary.dates}</span>
+    </li>
+  ))}
+</ol>
+
+<style>
+  ol {
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    line-height: 1.4;
+  }
+
+  li {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1.75rem minmax(0, 1fr) 13rem 11rem;
+    align-items: center;
+    gap: 0.25rem 1.25rem;
+    margin: 0;
+    padding: 1.125rem 0.25rem;
+    border-top: 1px solid var(--sc-rule);
+  }
+
+  a {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0 0.75rem;
+    text-decoration: none;
+  }
+
+  a::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+  }
+
+  a:hover strong {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.2em;
+  }
+
+  strong {
+    font-size: 1.375rem;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+  }
+
+  a span {
+    color: var(--sc-label-strong);
+  }
+
+  .note,
+  .dates {
+    font-family: var(--blume-font-mono);
+    font-size: 0.75rem;
+  }
+
+  .note {
+    color: var(--sc-label);
+  }
+
+  .dates {
+    font-weight: 500;
+    text-align: end;
+  }
+
+  @media (max-width: 56rem) {
+    li {
+      grid-template-columns: 1.75rem minmax(0, 1fr);
+      align-items: start;
+    }
+
+    .sc-num {
+      grid-row: span 3;
+    }
+
+    .dates {
+      text-align: start;
+    }
+  }
+</style>

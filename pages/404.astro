@@ -1,8 +1,10 @@
 ---
-import PageLayout from "../components/blume/PageLayout.astro";
-import { withBase } from "blume/components/islands/base-path.ts";
 import { contentHref } from "blume/components/content/base-href.ts";
+import { withBase } from "blume/components/islands/base-path.ts";
 import data from "blume:data";
+
+import Footer from "../components/blume/Footer.astro";
+import PageLayout from "../components/blume/PageLayout.astro";
 import { CURATED_POPULAR } from "../components/curated-popular";
 
 export const prerender = true;
@@ -30,51 +32,285 @@ const popular = CURATED_POPULAR.map(({ href, label }) => ({
   site={site}
   siteUrl={config.site}
   themeMode={config.theme.mode}
+  transparentHeader={true}
   ui={data.ui}
   x={config.x}
 >
-  <div
-    class="mx-auto flex min-h-[70vh] max-w-2xl flex-col items-center justify-center gap-8 px-6 py-24 text-center"
-  >
-    <p
-      class="font-bold text-7xl text-muted-foreground tracking-tight sm:text-8xl"
-    >
-      404
-    </p>
-    <div class="space-y-3">
-      <h1 class="font-semibold text-2xl text-foreground sm:text-3xl">
-        Page not found
-      </h1>
-      <p class="text-muted-foreground">
-        No page at this path. Head home, or jump to a library below.
-      </p>
+  <section class="adrift">
+    <canvas aria-hidden="true" data-sea></canvas>
+    <svg aria-hidden="true" height="0" width="0">
+      <clipPath id="plate-cut">
+        <path
+          clip-rule="evenodd"
+          d="M14 4h20a10 10 0 0 1 10 10v20a10 10 0 0 1-10 10H14A10 10 0 0 1 4 34V14A10 10 0 0 1 14 4ZM11 9a2 2 0 1 0 0 4 2 2 0 0 0 0-4ZM37 9a2 2 0 1 0 0 4 2 2 0 0 0 0-4ZM11 35a2 2 0 1 0 0 4 2 2 0 0 0 0-4ZM37 35a2 2 0 1 0 0 4 2 2 0 0 0 0-4ZM24 14.25a9.75 9.75 0 1 0 0 19.5 9.75 9.75 0 0 0 0-19.5Z"
+        ></path>
+        <path
+          clip-rule="evenodd"
+          d="M22.75 16.86a7.25 7.25 0 1 0 2.5 0V24a1.25 1.25 0 0 1-2.5 0Z"
+        ></path>
+      </clipPath>
+      <filter height="140%" id="plate-swell" width="140%" x="-20%" y="-20%">
+        <feTurbulence
+          baseFrequency="0.010 0.080"
+          numOctaves="2"
+          seed="4"
+          type="fractalNoise"
+        ></feTurbulence>
+        <feDisplacementMap
+          in="SourceGraphic"
+          scale="16"
+          xChannelSelector="R"
+          yChannelSelector="G"
+        ></feDisplacementMap>
+      </filter>
+    </svg>
+    <div aria-hidden="true" class="reflection">
+      <svg class="bob" viewBox="4 4 40 40">
+        <rect
+          clip-path="url(#plate-cut)"
+          fill="#f4f6f8"
+          height="40"
+          width="40"
+          x="4"
+          y="4"
+        ></rect>
+      </svg>
     </div>
-    <div class="flex flex-wrap items-center justify-center gap-3">
-      <a
-        class="rounded-blume bg-accent px-4 py-2 font-medium text-accent-foreground text-sm transition-opacity hover:opacity-90"
-        href={withBase("/")}
-      >
-        Back to home
-      </a>
-      <a
-        class="rounded-blume border border-border px-4 py-2 font-medium text-foreground text-sm transition-colors hover:border-foreground"
-        href={contentHref("/about")}
-      >
-        About
-      </a>
+    <canvas aria-hidden="true" class="water" data-rain="water"></canvas>
+    <canvas aria-hidden="true" data-rain="behind"></canvas>
+    <div aria-hidden="true" class="plate">
+      <div class="bob" data-plate>
+        <svg viewBox="4 4 40 40">
+          <defs>
+            <linearGradient id="plate-steel" x1="0" x2="0" y1="0" y2="1">
+              <stop offset="0" stop-color="#f2f4f6"></stop>
+              <stop offset="0.14" stop-color="#fff4f4"></stop>
+              <stop offset="0.35" stop-color="#ffffff"></stop>
+              <stop offset="1" stop-color="#eef2f5"></stop>
+            </linearGradient>
+            <filter id="plate-grain">
+              <feTurbulence
+                baseFrequency="4"
+                numOctaves="1"
+                seed="7"
+                type="fractalNoise"
+              ></feTurbulence>
+              <feColorMatrix
+                type="matrix"
+                values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0.126 0 0 0 -0.035"
+              ></feColorMatrix>
+            </filter>
+            <filter id="plate-mottle">
+              <feTurbulence
+                baseFrequency="0.22"
+                numOctaves="2"
+                seed="12"
+                type="fractalNoise"
+              ></feTurbulence>
+              <feColorMatrix
+                type="matrix"
+                values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0.168 0 0 0 -0.07"
+              ></feColorMatrix>
+            </filter>
+          </defs>
+          <g clip-path="url(#plate-cut)">
+            <rect
+              fill="url(#plate-steel)"
+              height="40"
+              width="40"
+              x="4"
+              y="4"
+            ></rect>
+            <rect
+              filter="url(#plate-mottle)"
+              height="40"
+              width="40"
+              x="4"
+              y="4"
+            ></rect>
+            <rect
+              filter="url(#plate-grain)"
+              height="40"
+              width="40"
+              x="4"
+              y="4"
+            ></rect>
+          </g>
+        </svg>
+      </div>
     </div>
-    <nav
-      aria-label="Start here"
-      class="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 border-border border-t pt-6 text-muted-foreground text-sm"
-    >
-      <span class="text-xs tracking-wider uppercase">Start here</span>
-      {
-        popular.map((link) => (
-          <a class="transition-colors hover:text-foreground" href={link.href}>
-            {link.label}
-          </a>
-        ))
-      }
+    <canvas aria-hidden="true" data-rain="front"></canvas>
+
+    <div class="message">
+      <p>404</p>
+      <h1>Page not found</h1>
+    </div>
+    <nav aria-label="Start here">
+      <a href={withBase("/")}>Home</a>
+      {popular.map((link) => (
+        <a href={link.href}>{link.label}</a>
+      ))}
     </nav>
-  </div>
+  </section>
+  <Footer slot="footer" />
 </PageLayout>
+
+<style>
+  .adrift {
+    --size: clamp(9.375rem, 20vw, 17.5rem);
+    position: relative;
+    height: 100svh;
+    min-height: 37.5rem;
+    margin-top: -4rem;
+    overflow: hidden;
+    background: linear-gradient(
+      180deg,
+      #0a0e14 0%,
+      #242c32 59.5%,
+      #141a20 60%,
+      #06080a 100%
+    );
+    color: #f2f2ef;
+  }
+
+  canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+
+  .water {
+    filter: blur(1.4px);
+  }
+
+  .plate,
+  .reflection {
+    position: absolute;
+    left: 50%;
+    width: var(--size);
+    aspect-ratio: 1;
+  }
+
+  .plate {
+    top: 44%;
+    transform: translate(-50%, -50%);
+    filter: brightness(0.55);
+  }
+
+  .plate svg {
+    display: block;
+  }
+
+  .reflection {
+    top: calc(98.66% - var(--size) / 2);
+    transform: translateX(-50%) scaleY(-1);
+    opacity: 0.12;
+    filter: url("#plate-swell") blur(2px) brightness(0.7);
+    mask-image: linear-gradient(
+      to top,
+      #000,
+      rgb(0 0 0 / 0.35) 45%,
+      transparent 90%
+    );
+  }
+
+  .bob {
+    animation: bob 7.5s ease-in-out infinite;
+  }
+
+  @keyframes bob {
+    0%,
+    100% {
+      transform: translateY(-5px);
+    }
+    50% {
+      transform: translateY(5px);
+    }
+  }
+
+  .message {
+    position: absolute;
+    top: 44%;
+    left: calc(50% + var(--size) / 2 + clamp(1.25rem, 2.6vw, 2.75rem));
+    transform: translateY(-50%);
+    font-size: clamp(1.125rem, 2.1vw, 2rem);
+    letter-spacing: -0.02em;
+    line-height: 1.25;
+    white-space: nowrap;
+  }
+
+  .message :is(p, h1) {
+    margin: 0;
+    font-size: inherit;
+    letter-spacing: inherit;
+  }
+
+  .message p {
+    color: #a3a39e;
+    font-weight: 400;
+  }
+
+  .message h1 {
+    font-weight: 700;
+  }
+
+  nav {
+    position: absolute;
+    inset: auto 0 2rem;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.25rem 1.375rem;
+    padding-inline: 1.5rem;
+    font-family: var(--blume-font-mono);
+    font-size: 0.75rem;
+    font-weight: 500;
+  }
+
+  nav a {
+    padding-block: 0.5rem;
+  }
+
+  nav a:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.3em;
+  }
+
+  .adrift :focus-visible {
+    outline-color: #f2f2ef;
+  }
+
+  @media (max-width: 47rem) {
+    .plate {
+      top: 38%;
+    }
+
+    .message {
+      top: calc(38% + var(--size) / 2 + 2rem);
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 1.375rem;
+      text-align: center;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .bob {
+      animation: none;
+    }
+  }
+</style>
+
+<script>
+  import { startRain } from "./_404/rain.ts";
+
+  document.addEventListener("astro:page-load", () => {
+    const scene = document.querySelector<HTMLElement>(".adrift");
+    if (scene) {
+      const stop = startRain(scene);
+      document.addEventListener("astro:before-swap", stop, { once: true });
+    }
+  });
+</script>

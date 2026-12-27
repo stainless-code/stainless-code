@@ -1,17 +1,9 @@
 ---
-import Ask from "blume:ask";
-import data from "blume:data";
-import { withBase, withMountedBase } from "blume/components/islands/base-path.ts";
-import { newTabAttrs } from "blume/core/new-tab.ts";
-import type { ComponentOverride } from "blume/core/define-components.ts";
-import { EN_UI } from "blume/core/i18n-ui.ts";
-import type { UIStrings } from "blume/core/i18n-ui.ts";
-import type {
-  LocaleSwitchOption,
-  Navigation,
-  NavSelector as NavSelectorConfig,
-} from "blume/core/types.ts";
 import Icon from "blume/components/Icon.astro";
+import {
+  withBase,
+  withMountedBase,
+} from "blume/components/islands/base-path.ts";
 import LanguageSwitcher from "blume/components/layout/LanguageSwitcher.astro";
 import Logo from "blume/components/layout/Logo.astro";
 import { currentTabForRoute } from "blume/components/layout/nav-utils.ts";
@@ -19,6 +11,20 @@ import NavSelector from "blume/components/layout/NavSelector.astro";
 import NavTabMenu from "blume/components/layout/NavTabMenu.astro";
 import { resolveSlot } from "blume/components/layout/overrides.ts";
 import Search from "blume/components/layout/Search.astro";
+import type { ComponentOverride } from "blume/core/define-components.ts";
+import { EN_UI } from "blume/core/i18n-ui.ts";
+import type { UIStrings } from "blume/core/i18n-ui.ts";
+import { newTabAttrs } from "blume/core/new-tab.ts";
+import type {
+  LocaleSwitchOption,
+  Navigation,
+  NavSelector as NavSelectorConfig,
+} from "blume/core/types.ts";
+import Ask from "blume:ask";
+import data from "blume:data";
+
+import { COMPANY } from "../company.ts";
+import ThemeSwitch from "./ThemeSwitch.astro";
 
 interface Props {
   site: { title: string };
@@ -74,19 +80,17 @@ const {
 
 const n = { ...EN_UI.nav, ...navStrings };
 
-// Blume 2.1 keeps the repo link in the footer only, so this fork adds it back
-// here. The fallback keeps the icon working when `navigation.repoUrl` is null.
-const repoUrl =
-  navigation.repoUrl ?? "https://github.com/stainless-code/stainless-code";
+const orgUrl = COMPANY.orgUrl;
 
 const LogoSlot = resolveSlot(layout.Logo, Logo);
 const SearchSlot = resolveSlot(layout.Search, Search);
 
 const showNavToggle = hasDrawer && (hasSidebar || navigation.tabs.length > 0);
 const activeTab = currentTabForRoute(navigation.tabs, route, navigation.root);
-const tabsNavClass = hasSidebar
-  ? "hidden shrink-0 gap-1 md:flex"
-  : "hidden shrink-0 gap-1 lg:flex";
+const tabsNavClass = "hidden shrink-0 gap-1 lg:flex";
+// Ink pill marks the current tab.
+const tabClass =
+  "inline-flex items-center gap-1.5 rounded-full px-2.5 py-1.5 font-medium font-mono text-foreground text-xs transition-colors hover:bg-foreground/10 aria-[current=page]:bg-foreground aria-[current=page]:text-background";
 
 const iconButton =
   "inline-flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-muted hover:text-foreground";
@@ -100,11 +104,9 @@ const ctaClass = [
   "items-center gap-1 rounded-full bg-accent px-3.5 py-1.5 font-medium text-accent-foreground text-sm transition-opacity hover:opacity-90",
 ].join(" ");
 
-// Both the theme toggle and the banner dismiss change the page first and only
-// then remember the choice: localStorage throws where storage is blocked
-// (Safari "Block All Cookies", sandboxed iframes), and a throw before the DOM
-// change would leave the toggle dead with transitions switched off for good.
-// There the choice simply isn't remembered.
+// The banner dismiss changes the page first and only then remembers the choice:
+// localStorage throws where storage is blocked (Safari "Block All Cookies",
+// sandboxed iframes). There the choice simply isn't remembered.
 //
 // The mobile drawer sits below the sticky header, but the banner above the
 // header has no fixed height (its text wraps), so the drawer's top offset can't
@@ -115,151 +117,112 @@ const ctaClass = [
 // (64rem, Tailwind `lg`) closes the drawer so the scroll lock can't outlive it.
 const transparentScript = `(()=>{const sync=()=>{const h=document.querySelector("[data-blume-header-transparent]");if(h){h.toggleAttribute("data-blume-header-scrolled",scrollY>8);}};sync();if(window.__blumeTransparentHeader){return;}window.__blumeTransparentHeader=true;addEventListener("scroll",sync,{passive:true});document.addEventListener("astro:after-swap",sync);})();`;
 
-const clickScript = `(()=>{const dr=()=>{const h=document.querySelector("[data-blume-header]");if(h){document.documentElement.style.setProperty("--blume-drawer-top",h.getBoundingClientRect().bottom+"px");}};const save=(k,v)=>{try{localStorage.setItem(k,v);}catch{}};document.addEventListener("click",(e)=>{const t=e.target.closest("[data-blume-theme-toggle]");if(t){const d=document.documentElement;const next=d.dataset.theme==="dark"?"light":"dark";const s=document.createElement("style");s.appendChild(document.createTextNode("*,*::before,*::after{transition:none!important}"));document.head.appendChild(s);d.dataset.theme=next;window.getComputedStyle(d).opacity;setTimeout(()=>document.head.removeChild(s),1);save("blume-theme",next);}const n=e.target.closest("[data-blume-nav-toggle]");if(n){const d=document.documentElement;const open=d.toggleAttribute("data-blume-nav-open");if(open){dr();}}const b=e.target.closest("[data-blume-banner-dismiss]");if(b){document.documentElement.setAttribute("data-blume-banner-hidden","");requestAnimationFrame(dr);const bar=b.closest("[data-blume-banner]");const k=bar&&bar.getAttribute("data-banner-key");if(k){save("blume-banner:"+k,"1");}}});addEventListener("resize",()=>{const d=document.documentElement;if(!d.hasAttribute("data-blume-nav-open")){return;}if(matchMedia("(min-width:64rem)").matches){d.removeAttribute("data-blume-nav-open");}else{dr();}});})();`;
+const clickScript = `(()=>{const dr=()=>{const h=document.querySelector("[data-blume-header]");if(h){document.documentElement.style.setProperty("--blume-drawer-top",h.getBoundingClientRect().bottom+"px");}};const save=(k,v)=>{try{localStorage.setItem(k,v);}catch{}};document.addEventListener("click",(e)=>{const n=e.target.closest("[data-blume-nav-toggle]");if(n){const d=document.documentElement;const open=d.toggleAttribute("data-blume-nav-open");if(open){dr();}}const b=e.target.closest("[data-blume-banner-dismiss]");if(b){document.documentElement.setAttribute("data-blume-banner-hidden","");requestAnimationFrame(dr);const bar=b.closest("[data-blume-banner]");const k=bar&&bar.getAttribute("data-banner-key");if(k){save("blume-banner:"+k,"1");}}});addEventListener("resize",()=>{const d=document.documentElement;if(!d.hasAttribute("data-blume-nav-open")){return;}if(matchMedia("(min-width:64rem)").matches){d.removeAttribute("data-blume-nav-open");}else{dr();}});})();`;
 ---
 
 <header
-  class="sticky top-0 z-40 flex h-16 items-center gap-2 bg-background/90 px-4 backdrop-blur sm:gap-3 md:px-6 lg:grid lg:grid-cols-[minmax(0,1fr)_auto_minmax(max-content,1fr)]"
+  class="sc-header sticky top-0 z-40 flex h-16 items-center gap-2 px-4 sm:gap-3 md:px-10"
   data-blume-header
   data-blume-header-transparent={transparent ? "" : undefined}
 >
-  <div class="flex min-w-0 items-center gap-2 sm:gap-3 lg:col-start-1">
-    {
-      showNavToggle && (
-        <button
-          aria-controls="blume-nav-drawer"
-          aria-expanded="false"
-          aria-label={n.toggleNavigation}
-          class={`${iconButton} lg:hidden`}
-          data-blume-nav-toggle
-          type="button"
-        >
-          <Icon name="menu" size={20} />
-        </button>
-      )
-    }
+  <div class="flex min-w-0 flex-1 items-center gap-2 sm:gap-3">
     <LogoSlot locale={locale} logo={logo} site={site} />
-    {
-      navigation.selectors.length > 0 && (
-        <div class:list={["flex items-center gap-1.5", switcherClass]}>
-          {navigation.selectors.map((selector) => (
-            <NavSelector route={route} selector={selector} />
-          ))}
-        </div>
-      )
-    }
+    {navigation.selectors.length > 0 && (
+      <div class:list={["flex items-center gap-1.5", switcherClass]}>
+        {navigation.selectors.map((selector) => (
+          <NavSelector route={route} selector={selector} />
+        ))}
+      </div>
+    )}
   </div>
-  {
-    navigation.tabs.length > 0 && (
-      <nav aria-label={n.sections} class:list={[tabsNavClass, "lg:col-start-2"]}>
-        {navigation.tabs.map((tab) =>
-          tab.items && tab.items.length > 0 ? (
-            <NavTabMenu
-              active={tab === activeTab}
-              route={route}
-              tab={tab}
-              variant="bar"
-            />
-          ) : (
-            <a
-              aria-current={tab === activeTab ? "page" : undefined}
-              class="inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 font-medium text-muted-foreground text-sm transition-colors hover:bg-muted hover:text-foreground aria-[current=page]:text-foreground"
-              href={withMountedBase(tab.href ?? tab.path)}
-            >
-              {tab.icon && (
-                <Icon class="shrink-0" name={tab.icon} size={14} />
-              )}
-              {tab.label}
-            </a>
-          )
-        )}
-      </nav>
-    )
-  }
-  <div class="flex-1 lg:hidden"></div>
-  <div class="flex shrink-0 items-center gap-1 lg:col-start-3 lg:justify-self-end">
-    {
-      versionSelector && (
-        <div class={switcherClass}>
-          <NavSelector align="end" route={route} selector={versionSelector} />
-        </div>
-      )
-    }
-    {
-      localeSwitch && localeSwitch.length > 1 && (
-        <div class={switcherClass}>
-          <LanguageSwitcher
-            label={switcherStrings?.label ?? "Language"}
-            options={localeSwitch}
-            untranslatedLabel={switcherStrings?.untranslated ?? "Not translated"}
+  {navigation.tabs.length > 0 && (
+    <nav aria-label={n.sections} class={tabsNavClass}>
+      {navigation.tabs.map((tab) =>
+        tab.items && tab.items.length > 0 ? (
+          <NavTabMenu
+            active={tab === activeTab}
+            route={route}
+            tab={tab}
+            variant="bar"
           />
-        </div>
-      )
-    }
-    {
-      (navigation.actions ?? []).map((action) => (
-        <a
-          class={actionClass}
-          href={withBase(action.href)}
-          {...newTabAttrs(action.href)}
-        >
-          {action.label}
-        </a>
-      ))
-    }
-    {
-      navigation.cta && (
-        <a
-          class={ctaClass}
-          href={withBase(navigation.cta.href)}
-          {...newTabAttrs(navigation.cta.href)}
-        >
-          {navigation.cta.label}
-          <Icon name="chevron-right" size={14} />
-        </a>
-      )
-    }
-    {
-      searchEnabled && (
-        <SearchSlot
-          assistantEnabled={assistantEnabled}
-          locale={searchLocale}
-          navigation={navigation}
-          popularPages={data.config.search.popular}
-          strings={searchStrings}
-          version={searchVersion}
+        ) : (
+          <a
+            aria-current={tab === activeTab ? "page" : undefined}
+            class={tabClass}
+            href={withMountedBase(tab.href ?? tab.path)}
+          >
+            {tab.icon && <Icon class="shrink-0" name={tab.icon} size={14} />}
+            {tab.label}
+          </a>
+        ),
+      )}
+      <a class={tabClass} href={orgUrl} {...newTabAttrs(orgUrl)}>
+        GitHub ↗
+      </a>
+    </nav>
+  )}
+  <div class="flex shrink-0 items-center gap-1">
+    {versionSelector && (
+      <div class={switcherClass}>
+        <NavSelector align="end" route={route} selector={versionSelector} />
+      </div>
+    )}
+    {localeSwitch && localeSwitch.length > 1 && (
+      <div class={switcherClass}>
+        <LanguageSwitcher
+          label={switcherStrings?.label ?? "Language"}
+          options={localeSwitch}
+          untranslatedLabel={switcherStrings?.untranslated ?? "Not translated"}
         />
-      )
-    }
-    <a
-      aria-label={n.githubRepository}
-      class={iconButton}
-      data-blume-tooltip={n.githubRepository}
-      href={repoUrl}
-      {...newTabAttrs(repoUrl)}
-    >
-      <svg
-        aria-hidden="true"
-        fill="currentColor"
-        height="18"
-        viewBox="0 0 24 24"
-        width="18"
+      </div>
+    )}
+    {(navigation.actions ?? []).map((action) => (
+      <a
+        class={actionClass}
+        href={withBase(action.href)}
+        {...newTabAttrs(action.href)}
       >
-        <path
-          d="M12 .297c-6.63 0-12 5.373-12 12c0 5.303 3.438 9.8 8.205 11.385c.6.113.82-.258.82-.577c0-.285-.01-1.04-.015-2.04c-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729c1.205.084 1.838 1.236 1.838 1.236c1.07 1.835 2.809 1.305 3.495.998c.108-.776.417-1.305.76-1.605c-2.665-.3-5.466-1.332-5.466-5.93c0-1.31.465-2.38 1.235-3.22c-.135-.303-.54-1.523.105-3.176c0 0 1.005-.322 3.3 1.23c.96-.267 1.98-.399 3-.405c1.02.006 2.04.138 3 .405c2.28-1.552 3.285-1.23 3.285-1.23c.645 1.653.24 2.873.12 3.176c.765.84 1.23 1.91 1.23 3.22c0 4.61-2.805 5.625-5.475 5.92c.42.36.81 1.096.81 2.22c0 1.606-.015 2.896-.015 3.286c0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"
-        ></path>
-      </svg>
-    </a>
-    <button
-      aria-label={n.toggleTheme}
-      class={iconButton}
-      data-blume-theme-toggle
-      data-blume-tooltip={n.toggleTheme}
-      type="button"
-    >
-      <span class="inline-flex dark:hidden"><Icon name="sun" size={18} /></span>
-      <span class="hidden dark:inline-flex"><Icon name="moon" size={18} /></span>
-    </button>
+        {action.label}
+      </a>
+    ))}
+    {navigation.cta && (
+      <a
+        class={ctaClass}
+        href={withBase(navigation.cta.href)}
+        {...newTabAttrs(navigation.cta.href)}
+      >
+        {navigation.cta.label}
+        <Icon name="chevron-right" size={14} />
+      </a>
+    )}
+    {searchEnabled && (
+      <SearchSlot
+        assistantEnabled={assistantEnabled}
+        locale={searchLocale}
+        navigation={navigation}
+        popularPages={data.config.search.popular}
+        strings={{
+          ...(searchStrings ?? EN_UI.search),
+          placeholder: "Search Stainless Code…",
+        }}
+        version={searchVersion}
+      />
+    )}
+    <div class="ms-2 hidden lg:block">
+      <ThemeSwitch id="header" />
+    </div>
+    {showNavToggle && (
+      <button
+        aria-controls="blume-nav-drawer"
+        aria-expanded="false"
+        aria-label={n.toggleNavigation}
+        class={`${iconButton} menu-button lg:hidden`}
+        data-blume-nav-toggle
+        type="button"
+      >
+        <span aria-hidden="true" />
+      </button>
+    )}
     {assistantEnabled && <Ask strings={assistantStrings} />}
   </div>
 </header>
@@ -267,6 +230,73 @@ const clickScript = `(()=>{const dr=()=>{const h=document.querySelector("[data-b
 {transparent && <script is:inline set:html={transparentScript} />}
 
 <style is:global>
+  /* Clear over the page's own paper at the top, solid once content is under it.
+     Browsers without scroll timelines keep the solid header. */
+  .sc-header {
+    background-color: color-mix(
+      in srgb,
+      var(--blume-background) 92%,
+      transparent
+    );
+    backdrop-filter: blur(8px);
+  }
+  @supports (animation-timeline: scroll()) {
+    .sc-header:not([data-blume-header-transparent]) {
+      /* Longhands: given the shorthand, the minifier folds the timeline into
+         it, and browsers reject the whole declaration. */
+      animation-name: sc-header-fill;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: scroll(root);
+      animation-range: 0 3rem;
+    }
+  }
+  @keyframes sc-header-fill {
+    from {
+      background-color: transparent;
+      backdrop-filter: blur(0);
+    }
+  }
+  /* Two bars that cross into an X. */
+  .menu-button span,
+  .menu-button span::before {
+    display: block;
+    width: 1.125rem;
+    height: 2px;
+    border-radius: 1px;
+    background: var(--blume-foreground);
+    transition:
+      rotate 260ms cubic-bezier(0.22, 1, 0.36, 1),
+      translate 260ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .menu-button span {
+    translate: 0 -3px;
+  }
+  .menu-button span::before {
+    content: "";
+    translate: 0 6px;
+  }
+  [data-blume-nav-open] .menu-button span {
+    rotate: 45deg;
+    translate: none;
+  }
+  [data-blume-nav-open] .menu-button span::before {
+    rotate: -90deg;
+    translate: none;
+  }
+  .sc-header .logo-svg {
+    width: 1.5rem;
+    height: 1.5rem;
+  }
+  .sc-header a:has(.logo-svg) {
+    gap: 0.625rem;
+    font-size: 1.0625rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+  .sc-header span:has(> .logo-svg) {
+    height: 1.5rem;
+  }
   [data-blume-tooltip] {
     position: relative;
   }

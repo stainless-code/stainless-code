@@ -1,21 +1,22 @@
 # Stainless Code
 
-**Open-source tooling for JS/TS and AI agents.**
+**Questions you keep asking.** Open-source tools for developers and their agents.
 
-Org hub for **[Stainless Code](https://github.com/stainless-code)** — the company site at [https://stainless-code.com/](https://stainless-code.com/). Open-source TypeScript and JavaScript libraries with sharp contracts.
+The site at [stainless-code.com](https://stainless-code.com/). Each tool answers a single question, on your machine or in your app.
 
-Product docs ship as sibling sites, including:
+Each tool keeps its docs on its own site:
 
-| Product                                                | Docs                                                               |
+| Tool                                                   | Docs                                                               |
 | ------------------------------------------------------ | ------------------------------------------------------------------ |
 | [Codemap](https://github.com/stainless-code/codemap)   | [stainless-code.com/codemap](https://stainless-code.com/codemap)   |
 | [Persist](https://github.com/stainless-code/persist)   | [stainless-code.com/persist](https://stainless-code.com/persist)   |
 | [Layers](https://github.com/stainless-code/layers)     | [stainless-code.com/layers](https://stainless-code.com/layers)     |
 | [Lossless](https://github.com/stainless-code/lossless) | [stainless-code.com/lossless](https://stainless-code.com/lossless) |
+| [Verdict](https://github.com/stainless-code/verdict)   | [stainless-code.com/verdict](https://stainless-code.com/verdict)   |
 
 ## This repo
 
-Company hub for `https://stainless-code.com/` — pitch + product index. It does **not** replace product documentation trees.
+The company site: what the tools are, who makes them, and where their docs live. The docs themselves are in each tool’s repo.
 
 ### Local
 

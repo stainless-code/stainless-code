@@ -3,6 +3,9 @@ export const COMPANY = {
   name: "Stainless Code",
   orgUrl: "https://github.com/stainless-code",
   siteUrl: "https://stainless-code.com",
+  tagline: "tools for developers and their agents",
+  description:
+    "Open-source tools for developers and their agents. Each one answers a question you keep asking, like who calls this function or can this merge.",
 } as const;
 
 export const MAINTAINER = {

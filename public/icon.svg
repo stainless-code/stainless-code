@@ -1,11 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none">
-  <style>
-    .bar { fill: #3f3f46; }
-    @media (prefers-color-scheme: dark) {
-      .bar { fill: #a1a1aa; }
-    }
-  </style>
-  <rect class="bar" x="4" y="5" width="3.5" height="14" rx="0.75" opacity="0.45" />
-  <rect class="bar" x="10.25" y="5" width="3.5" height="14" rx="0.75" opacity="0.7" />
-  <rect class="bar" x="16.5" y="5" width="3.5" height="14" rx="0.75" />
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="4 4 40 40"><style>path{fill:#111111}@media (prefers-color-scheme:dark){path{fill:#ededea}}</style><path fill="#111111" fill-rule="evenodd" d="M14 4h20a10 10 0 0 1 10 10v20a10 10 0 0 1-10 10H14A10 10 0 0 1 4 34V14A10 10 0 0 1 14 4ZM11 9a2 2 0 1 0 0 4 2 2 0 0 0 0-4ZM37 9a2 2 0 1 0 0 4 2 2 0 0 0 0-4ZM11 35a2 2 0 1 0 0 4 2 2 0 0 0 0-4ZM37 35a2 2 0 1 0 0 4 2 2 0 0 0 0-4ZM24 14.25a9.75 9.75 0 1 0 0 19.5 9.75 9.75 0 0 0 0-19.5Z"/><path fill="#111111" fill-rule="evenodd" d="M22.75 16.86a7.25 7.25 0 1 0 2.5 0V24a1.25 1.25 0 0 1-2.5 0Z"/></svg>

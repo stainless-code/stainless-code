@@ -20,6 +20,8 @@ export type ExperienceEntry = {
   body: string[];
   related?: ExperienceLink[];
   roles?: { title: string; dates: string }[];
+  /** One-row version for `/team`. */
+  summary: { name: string; role: string; note: string; dates: string };
 };
 
 export const logoToneClass = (tone: LogoTone = "color"): string => {
@@ -41,7 +43,7 @@ export const EXPERIENCE_ENTRIES: ExperienceEntry[] = [
     logoTone: "color",
     meta: "Freelance · Lead React Developer · Nov 2022 – Present · Remote",
     body: [
-      "Engagement through SoftState, with Stainless Code as the founder’s company for this work. Large-scale front-end architecture and MVPs on products including Linus Health and AtScale. SoftState’s broader portfolio is on their site; client relationships sit with SoftState.",
+      "Front-end architecture for large products, and first versions of new ones, for SoftState clients including Linus Health and AtScale. The work is contracted through Stainless Code. The client relationships belong to SoftState.",
     ],
     related: [
       {
@@ -57,6 +59,12 @@ export const EXPERIENCE_ENTRIES: ExperienceEntry[] = [
         logoTone: "color",
       },
     ],
+    summary: {
+      name: "SoftState Technologies",
+      role: "Lead React Developer",
+      note: "Linus Health · AtScale",
+      dates: "Nov 2022 – Present",
+    },
   },
   {
     id: "flowbite",
@@ -66,7 +74,7 @@ export const EXPERIENCE_ENTRIES: ExperienceEntry[] = [
     logoTone: "color",
     meta: "Core maintainer · Nov 2023 – Present",
     body: [
-      "Open-source React components for Tailwind CSS in the Themesberg ecosystem. Maintainer work is public on GitHub.",
+      "React components for Tailwind CSS, open source and part of the Themesberg family. The maintenance work is public on GitHub.",
     ],
     related: [
       {
@@ -76,17 +84,12 @@ export const EXPERIENCE_ENTRIES: ExperienceEntry[] = [
         logoTone: "dark",
       },
     ],
-  },
-  {
-    id: "streamlyne",
-    name: "Streamlyne",
-    href: "https://www.streamlyneapp.com/",
-    logo: "/experience/streamlyne.png",
-    logoTone: "color",
-    meta: "Product engineering · React Native · May 2025 – Feb 2026 (~9 months)",
-    body: [
-      "Private family organization product — mobile application in React Native.",
-    ],
+    summary: {
+      name: "Flowbite React",
+      role: "Core maintainer",
+      note: "Themesberg · open source",
+      dates: "Nov 2023 – Present",
+    },
   },
   {
     id: "paybilt",
@@ -94,8 +97,31 @@ export const EXPERIENCE_ENTRIES: ExperienceEntry[] = [
     href: "https://paybilt.com/",
     logo: "/experience/paybilt.png",
     logoTone: "dark",
-    meta: "Product engineering · Feb 2025 – Sep 2026 (~1 year 7 months)",
-    body: ["Payments / fintech product work."],
+    meta: "Product engineering · Feb 2025 – Sep 2026",
+    body: ["Product work at a payments company."],
+    summary: {
+      name: "Paybilt",
+      role: "Product engineering",
+      note: "Payments · fintech",
+      dates: "Feb 2025 – Sep 2026",
+    },
+  },
+  {
+    id: "streamlyne",
+    name: "Streamlyne",
+    href: "https://www.streamlyneapp.com/",
+    logo: "/experience/streamlyne.png",
+    logoTone: "color",
+    meta: "Product engineering · React Native · May 2025 – Feb 2026",
+    body: [
+      "A private app that helps families stay organized, built in React Native.",
+    ],
+    summary: {
+      name: "Streamlyne",
+      role: "Product engineering",
+      note: "React Native · mobile",
+      dates: "May 2025 – Feb 2026",
+    },
   },
   {
     id: "ledidi",
@@ -103,13 +129,19 @@ export const EXPERIENCE_ENTRIES: ExperienceEntry[] = [
     href: "https://ledidi.com/",
     logo: "/experience/ledidi.png",
     logoTone: "dark",
-    meta: "Freelance · Nov 2019 – Oct 2022 (~3 years)",
+    meta: "Freelance · Nov 2019 – Oct 2022",
     body: [
-      "Secure clinical research platform (registries, trials, real-world evidence). Roles progressed:",
+      "A secure platform for clinical research: registries, trials and real-world evidence. Two roles:",
     ],
     roles: [
       { title: "React Developer", dates: "Nov 2019 – Jan 2021" },
       { title: "Lead Developer", dates: "Jan 2021 – Oct 2022" },
     ],
+    summary: {
+      name: "Ledidi",
+      role: "React → Lead Developer",
+      note: "Clinical research platform",
+      dates: "Nov 2019 – Oct 2022",
+    },
   },
 ];

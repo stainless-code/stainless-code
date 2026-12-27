@@ -1,0 +1,302 @@
+---
+/**
+ * The phone and tablet menu: a sheet that drops from the header. Pages read as
+ * the two-line titles they open, products as lit panel keys.
+ *
+ * Rendered inside Blume's `[data-blume-nav-drawer]` (by the `MobileNav` slot on
+ * content pages, by `PageLayout` elsewhere), which owns opening, focus, Escape
+ * and scroll lock. The global styles below turn that drawer into the sheet.
+ */
+import { contentHref } from "blume/components/content/base-href.ts";
+
+import { PRODUCTS } from "../../pages/_home/products.ts";
+import { COMPANY, MAINTAINER } from "../company.ts";
+import { HUB_PAGES } from "../pages.ts";
+import PixelGlyph from "../panel/PixelGlyph.astro";
+import ThemeSwitch from "./ThemeSwitch.astro";
+
+interface Props {
+  currentRoute?: string;
+}
+
+const { currentRoute } = Astro.props;
+---
+
+<div class="menu">
+  <ul class="pages">
+    {HUB_PAGES.map((page) => (
+      <li>
+        <a
+          aria-current={page.href === currentRoute ? "page" : undefined}
+          href={contentHref(page.href)}
+        >
+          {page.title} <span>{page.line}</span>
+        </a>
+      </li>
+    ))}
+  </ul>
+
+  <div class="rest">
+    <div>
+      <p class="sc-tag">Straight to the docs</p>
+      <ul class="tools">
+        {PRODUCTS.map((product) => (
+          <li>
+            <a href={product.href} style={`--pixel: var(--sc-${product.icon})`}>
+              <span aria-hidden="true" class="well">
+                <span class="glass">
+                  <PixelGlyph rows={product.glyph} />
+                </span>
+              </span>
+              {product.name}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+    <ThemeSwitch id="menu" labels />
+    <div class="links">
+      <a class="sc-key" href={COMPANY.orgUrl} rel="noreferrer">
+        GitHub <span aria-hidden="true">↗</span>
+      </a>
+      <a class="sc-key" href={`mailto:${MAINTAINER.email}`}>
+        Email <span aria-hidden="true">↗</span>
+      </a>
+    </div>
+  </div>
+</div>
+<span aria-hidden="true" class="sc-wordmark menu-wordmark">
+  Stainless
+</span>
+
+<style>
+  .menu {
+    display: grid;
+    gap: 1.75rem;
+    width: 100%;
+    max-width: 60rem;
+    margin-inline: auto;
+  }
+
+  ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .pages li {
+    border-bottom: 1px solid var(--sc-rule);
+  }
+
+  .pages a {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    column-gap: 0.25em;
+    padding-block: 0.8125rem;
+    font-size: clamp(1.625rem, 8.2vw, 2.25rem);
+    font-weight: 800;
+    letter-spacing: -0.045em;
+    line-height: 1.05;
+  }
+
+  .pages span {
+    color: var(--sc-ghost);
+  }
+
+  /* You are here: a lamp, like the one on a selected key. */
+  .pages a[aria-current="page"]::after {
+    content: "";
+    width: 0.5rem;
+    height: 0.5rem;
+    margin-inline: auto 0.25rem;
+    border-radius: 50%;
+    background: var(--sc-ink);
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--sc-ink) 14%, transparent);
+  }
+
+  .rest {
+    display: grid;
+    align-content: start;
+    gap: 1.25rem;
+  }
+
+  .sc-tag {
+    margin: 0 0 0.75rem;
+  }
+
+  .tools {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 0.625rem;
+  }
+
+  .tools a {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.4375rem;
+    font-size: clamp(0.625rem, 3vw, 0.8125rem);
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+
+  .well {
+    display: block;
+    width: 100%;
+    padding: 4px;
+    aspect-ratio: 1;
+    border-radius: 0.875rem;
+    background: var(--sc-well);
+    box-shadow: var(--sc-well-shadow);
+  }
+
+  .glass {
+    display: grid;
+    place-items: center;
+    height: 100%;
+    padding: 17%;
+    border-radius: 0.625rem;
+    background: linear-gradient(135deg, #232322 0%, #1f1f1e 42%, #141413 42.4%);
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.07);
+    filter: drop-shadow(
+      0 0 5px color-mix(in srgb, var(--pixel) 30%, transparent)
+    );
+    transition: scale 90ms ease;
+  }
+
+  .tools a:active .glass {
+    scale: 0.94;
+  }
+
+  .links {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.625rem;
+    padding-bottom: 2rem;
+  }
+
+  @media (min-width: 40rem) {
+    .menu {
+      grid-template-columns: 1.15fr 1fr;
+      gap: 3rem;
+    }
+  }
+</style>
+
+<style is:global>
+  @media (max-width: 63.99rem) {
+    [data-blume-nav-drawer] {
+      inset-inline: 0;
+      width: auto;
+      max-width: none;
+      border: 0;
+      padding: 0.5rem 1.25rem 0;
+      overscroll-behavior: contain;
+      background-color: var(--sc-paper);
+      background-image: var(--blume-background-image);
+      background-size: var(--blume-background-image-size);
+      background-attachment: local;
+      translate: none;
+      clip-path: inset(0 0 100% 0);
+      visibility: hidden;
+      transition:
+        clip-path 340ms cubic-bezier(0.22, 1, 0.36, 1),
+        visibility 0s linear 340ms;
+    }
+
+    /* Pages and keys at the top, the wordmark on the floor. Content pages wrap
+       the menu once more than `PageLayout` does, so stretch every wrapper. */
+    [data-blume-nav-drawer],
+    [data-blume-nav-drawer] > nav,
+    [data-blume-nav-drawer] > nav > :has(> .menu) {
+      display: flex;
+      flex: 1 0 auto;
+      flex-direction: column;
+    }
+
+    .menu-wordmark {
+      flex: none;
+      align-self: center;
+      height: 0.7em;
+      margin-top: auto;
+      padding-inline: 0.06em;
+      overflow: hidden;
+    }
+
+    [data-blume-nav-open] [data-blume-nav-drawer] {
+      clip-path: inset(0);
+      visibility: visible;
+      transition-delay: 0s;
+    }
+
+    /* Content pages also render Blume's own tab list here; the sheet has it. */
+    [data-blume-doc-grid]
+      [data-blume-nav-drawer]
+      > :not([data-blume-nav-tree]) {
+      display: none;
+    }
+
+    [data-blume-nav-drawer] .menu li,
+    [data-blume-nav-drawer] .rest > * {
+      opacity: 0;
+      translate: 0 -0.5rem;
+    }
+
+    [data-blume-nav-open] [data-blume-nav-drawer] .menu li,
+    [data-blume-nav-open] [data-blume-nav-drawer] .rest > * {
+      opacity: 1;
+      translate: none;
+      transition:
+        opacity 260ms ease,
+        translate 360ms cubic-bezier(0.22, 1, 0.36, 1);
+      transition-delay: calc(60ms + var(--i, 5) * 28ms);
+    }
+
+    .menu .pages li:nth-child(1) {
+      --i: 0;
+    }
+    .menu .pages li:nth-child(2) {
+      --i: 1;
+    }
+    .menu .pages li:nth-child(3) {
+      --i: 2;
+    }
+    .menu .pages li:nth-child(4) {
+      --i: 3;
+    }
+    .menu .pages li:nth-child(5) {
+      --i: 4;
+    }
+
+    /* The header is the sheet's top edge while it is open. */
+    [data-blume-nav-open] [data-blume-header] {
+      background-color: var(--sc-paper) !important;
+      animation: none;
+    }
+
+    [data-blume-nav-open] [data-blume-header-transparent] {
+      --blume-foreground: var(--blume-header-foreground) !important;
+      --blume-muted-foreground: var(--blume-header-muted-foreground) !important;
+    }
+  }
+
+  @media (min-width: 48rem) and (max-width: 63.99rem) {
+    [data-blume-nav-drawer] {
+      padding-inline: 2.5rem;
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .menu-wordmark {
+      display: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    [data-blume-nav-drawer],
+    [data-blume-nav-drawer] * {
+      transition: none !important;
+    }
+  }
+</style>

@@ -1,178 +1,513 @@
+/* ------------------------------------------------------------------ tokens --
+   Ink on paper, brushed steel for objects, one accent per product.
+   The parent brand never uses a product color. */
 :root {
-  /* Cool zinc surfaces + steel company accent */
-  --blume-background: #fafafa;
-  --blume-foreground: #18181b;
-  --blume-muted: #f4f4f5;
-  --blume-muted-foreground: #52525b;
-  --blume-border: #e4e4e7;
-  --blume-accent: #3f3f46;
-  --blume-accent-foreground: #ffffff;
+  --sc-paper: #ededea;
+  --sc-ink: #111111;
+  /* Second line of a display heading. Large text only (3:1). */
+  --sc-ghost: #858580;
+  --sc-label: #5e5e5a;
+  --sc-label-strong: #4a4a47;
+  --sc-rule: rgb(0 0 0 / 0.14);
+  --sc-grid-major: rgb(0 0 0 / 0.07);
+  --sc-grid-minor: rgb(0 0 0 / 0.035);
+  --sc-trace: rgb(0 0 0 / 0.06);
+  --sc-wordmark: #111111;
+
+  --sc-steel:
+    repeating-linear-gradient(
+      90deg,
+      rgb(255 255 255 / 0.1) 0 1px,
+      rgb(0 0 0 / 0.025) 1px 3px
+    ),
+    linear-gradient(180deg, #ecece9 0%, #d3d3cf 100%);
+  --sc-steel-shadow:
+    inset 0 1px 0 #ffffff, inset 0 -2px 0 rgb(0 0 0 / 0.12),
+    0 50px 90px -40px rgb(0 0 0 / 0.45), 0 12px 24px -14px rgb(0 0 0 / 0.3);
+  --sc-highlight: rgb(255 255 255 / 0.95);
+  --sc-screw: radial-gradient(circle at 35% 35%, #f4f4f2, #a9a9a4);
+  --sc-screen: #121211;
+  --sc-screen-shadow:
+    inset 0 2px 6px rgb(0 0 0 / 0.6), 0 1px 0 rgb(255 255 255 / 0.8);
+  --sc-well: linear-gradient(180deg, #c2c2be 0%, #dadad6 100%);
+  --sc-well-shadow:
+    inset 0 3px 6px rgb(0 0 0 / 0.28), inset 0 -1px 0 rgb(255 255 255 / 0.8),
+    0 1px 0 rgb(255 255 255 / 0.9);
+  --sc-plate: #f6f6f3;
+  --sc-plate-shadow:
+    inset 0 0 0 1px rgb(0 0 0 / 0.08), 0 1px 0 rgb(255 255 255 / 0.9);
+  --sc-key: linear-gradient(180deg, #fafaf8 0%, #e3e3df 100%);
+  --sc-key-edge: #a3a39e;
+  --sc-key-shadow: inset 0 1px 0 #ffffff, 0 5px 8px rgb(0 0 0 / 0.18);
+
+  --sc-codemap: #3b6cf6;
+  --sc-persist: #e3a600;
+  --sc-layers: #15a98f;
+  --sc-lossless: #8b6cf6;
+  --sc-verdict: #e0483a;
+
+  --blume-muted: #e1e1dd;
+  --blume-border: #cfcfca;
   --blume-success: #15803d;
+  --blume-content-width: 54rem;
 }
 
 :root[data-theme="dark"] {
-  --blume-background: #18181b;
-  --blume-foreground: #fafafa;
-  --blume-muted: #27272a;
-  --blume-muted-foreground: #a1a1aa;
-  --blume-border: #3f3f46;
-  --blume-accent: #a1a1aa;
-  --blume-accent-foreground: #18181b;
+  --sc-paper: #111110;
+  --sc-ink: #ededea;
+  --sc-ghost: #6e6e69;
+  --sc-label: #8e8e89;
+  --sc-label-strong: #a3a39e;
+  --sc-rule: rgb(255 255 255 / 0.14);
+  --sc-grid-major: rgb(255 255 255 / 0.06);
+  --sc-grid-minor: rgb(255 255 255 / 0.03);
+  --sc-trace: rgb(255 255 255 / 0.055);
+  /* 3:1 on paper, and quieter than the headline. */
+  --sc-wordmark: #62625e;
+
+  --sc-steel:
+    repeating-linear-gradient(
+      90deg,
+      rgb(255 255 255 / 0.035) 0 1px,
+      rgb(0 0 0 / 0.04) 1px 3px
+    ),
+    linear-gradient(180deg, #3b3b39 0%, #262624 100%);
+  --sc-steel-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.18), inset 0 -2px 0 rgb(0 0 0 / 0.35),
+    0 50px 90px -40px rgb(0 0 0 / 0.9), 0 12px 24px -14px rgb(0 0 0 / 0.7);
+  --sc-highlight: rgb(255 255 255 / 0.35);
+  --sc-screw: radial-gradient(circle at 35% 35%, #8a8a86, #3a3a38);
+  --sc-screen: #0b0b0a;
+  --sc-screen-shadow:
+    inset 0 2px 6px rgb(0 0 0 / 0.7), 0 1px 0 rgb(255 255 255 / 0.08);
+  --sc-well: linear-gradient(180deg, #161615 0%, #1f1f1d 100%);
+  --sc-well-shadow:
+    inset 0 3px 6px rgb(0 0 0 / 0.6), inset 0 -1px 0 rgb(255 255 255 / 0.06),
+    0 1px 0 rgb(255 255 255 / 0.08);
+  --sc-plate: #1c1c1b;
+  --sc-plate-shadow:
+    inset 0 0 0 1px rgb(255 255 255 / 0.08), inset 0 2px 4px rgb(0 0 0 / 0.4);
+  --sc-key: linear-gradient(180deg, #3f3f3d 0%, #2c2c2a 100%);
+  --sc-key-edge: #141413;
+  --sc-key-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.15), 0 5px 8px rgb(0 0 0 / 0.5);
+
+  --blume-muted: #232322;
+  --blume-border: #333331;
   --blume-success: #4ade80;
 }
 
-/* Logo hover — company mark + product cards (same motion as each docs topbar).
-   Product brand fills match each docs site / prior hub card icons — not hub accent. */
-.logo-bar {
-  fill: currentColor;
+/* Blume's tokens, mapped to ours, and 24px graph paper with a 120px major line.
+   Both selectors: Blume sets these again under its own dark selector. */
+:root,
+:root[data-theme="dark"] {
+  --blume-background: var(--sc-paper);
+  --blume-foreground: var(--sc-ink);
+  --blume-muted-foreground: var(--sc-label);
+  --blume-accent: var(--sc-ink);
+  --blume-accent-foreground: var(--sc-paper);
+  --blume-code-background: var(--sc-plate);
+  --blume-radius: 0.875rem;
+
+  --blume-background-image:
+    linear-gradient(var(--sc-grid-major) 1px, transparent 1px),
+    linear-gradient(90deg, var(--sc-grid-major) 1px, transparent 1px),
+    linear-gradient(var(--sc-grid-minor) 1px, transparent 1px),
+    linear-gradient(90deg, var(--sc-grid-minor) 1px, transparent 1px);
+  --blume-background-image-repeat: repeat;
+  --blume-background-image-size: 120px 120px, 120px 120px, 24px 24px, 24px 24px;
+}
+
+/* The paper scrolls with the page: the hero trace runs on its cells. */
+body {
+  background-attachment: scroll;
+  background-position: 0 0;
+}
+
+::selection {
+  background: var(--sc-ink);
+  color: var(--sc-paper);
+}
+
+main :is(p, li, h2, h3) {
+  text-wrap: pretty;
+}
+
+/* ------------------------------------------------------------- primitives -- */
+.sc-mono {
+  font-family: var(--blume-font-mono);
+}
+
+.sc-sheet {
+  width: 100%;
+  max-width: 72.5rem;
+  margin-inline: auto;
+  padding-inline: 1.5rem;
+}
+
+/* One 20px gutter on phones: hero, sheets, content pages and footer. */
+@media (max-width: 47rem) {
+  .sc-sheet,
+  [data-blume-doc-grid] main {
+    padding-inline: 1.25rem;
+  }
+}
+
+.sc-tag {
+  font-family: var(--blume-font-mono);
+  font-size: 0.6875rem;
+  line-height: 1.4;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--sc-label);
+}
+
+.sc-plate {
+  border-radius: 1.25rem;
+  background: var(--sc-plate);
+  box-shadow: var(--sc-plate-shadow);
+}
+
+.sc-plate-ink {
+  --sc-label: currentColor;
+  border-radius: 1.25rem;
+  background: var(--sc-ink);
+  color: var(--sc-paper);
+}
+
+.sc-num {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 999px;
+  box-shadow: inset 0 0 0 1.5px var(--sc-ink);
+  font-family: var(--blume-font-mono);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.sc-link {
+  color: inherit;
+  font-family: var(--blume-font-mono);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 0.3em;
+  transition: text-decoration-color 150ms ease;
+}
+
+/* Standalone links get a 24px+ target; the plate they sit in absorbs it. */
+:is(.sc-plate, .sc-plate-ink) > a.sc-link,
+.sc-section-title > a {
+  margin-block: -0.375rem;
+  padding-block: 0.375rem;
+}
+
+.sc-link:hover {
+  text-decoration-color: currentColor;
+}
+
+/* A physical key: it travels 3px when pressed. */
+.sc-key {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 2.75rem;
+  padding-inline: 0.875rem;
+  border-radius: 0.75rem;
+  background: var(--sc-key);
+  box-shadow:
+    var(--sc-key-shadow),
+    0 3px 0 var(--sc-key-edge);
+  color: var(--sc-ink);
+  font-family: var(--blume-font-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-decoration: none;
   transition:
-    fill 200ms ease,
-    opacity 200ms ease;
+    transform 90ms ease,
+    box-shadow 90ms ease;
 }
 
-a:has(.logo-svg):hover .logo-bar {
-  fill: var(--blume-accent);
+.sc-key:hover {
+  transform: translateY(1px);
+  box-shadow:
+    var(--sc-key-shadow),
+    0 2px 0 var(--sc-key-edge);
 }
 
-/* Layers — warm stack + teal active (from layers docs). */
-.logo-layer {
-  fill: #1c1b19;
+.sc-key:active {
+  transform: translateY(3px);
+  box-shadow:
+    var(--sc-key-shadow),
+    0 0 0 var(--sc-key-edge);
 }
 
-.logo-active {
-  fill: #0d9488;
+/* "§01 Title ————— link". Content pages repeat this for Markdown `##` below. */
+.sc-sections {
+  counter-reset: sc-section;
 }
 
-.logo-active,
-.logo-top {
-  transition: transform 250ms ease;
+.sc-section-title {
+  counter-increment: sc-section;
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+  margin: 0;
+  font-size: clamp(1.875rem, 4vw, 2.5rem);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1.1;
 }
 
-a:has(.logo-svg):hover .logo-active {
-  transform: translateX(-1px);
+.sc-section-title::before {
+  content: "§" counter(sc-section, decimal-leading-zero) / "";
+  flex: none;
+  color: var(--sc-label);
+  font-family: var(--blume-font-mono);
+  font-size: 0.6875rem;
+  font-weight: 400;
+  letter-spacing: 0;
 }
 
-a:has(.logo-svg):hover .logo-top {
-  transform: translateX(1px);
+.sc-section-title::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--sc-rule);
 }
 
-:root[data-theme="dark"] .logo-layer {
-  fill: #f5f0e8;
+/* The rule sits before a trailing link when there is one. */
+.sc-section-title > a {
+  order: 1;
+  flex: none;
+  font-family: var(--blume-font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0;
 }
 
-:root[data-theme="dark"] .logo-active {
-  fill: #2dd4bf;
+@media (max-width: 23rem) {
+  .sc-section-title {
+    flex-wrap: wrap;
+    row-gap: 0.5rem;
+  }
 }
 
-/* Persist — zinc ring + amber settled (from persist docs). */
-.logo-ring {
-  stroke: #18181b;
+.sc-wordmark {
+  display: block;
+  font-size: 24.5vw;
+  font-weight: 900;
+  letter-spacing: -0.065em;
+  line-height: 0.74;
+  white-space: nowrap;
+  /* Measured: tracking trails the last letter, so the ink sits right of center. */
+  translate: -0.034em 0;
+  color: var(--sc-wordmark);
+  user-select: none;
+}
+
+/* ---------------------------------------------------------- content pages --
+   `mode: center` pages share the Team sheet: 69.5rem wide, prose kept to a
+   readable measure inside it. */
+[data-blume-doc-grid] .prose {
+  counter-reset: sc-section;
+  max-width: 69.5rem;
+  font-size: 1.0625rem;
+}
+
+[data-blume-doc-grid] [data-blume-page-end] > * {
+  max-width: 69.5rem;
+}
+
+/* PageHeader shows the title and lead. The template's h1 stays in the
+   accessibility tree; its copy of the lead does not. */
+[data-blume-doc-grid] .prose > h1 {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+[data-blume-doc-grid] .prose > h1 + p.text-lg {
+  display: none;
+}
+
+/* Tables lead with their first column. */
+[data-blume-doc-grid] .prose td:first-child {
+  color: var(--sc-ink);
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+[data-blume-doc-grid] .prose summary svg {
+  flex: none;
+}
+
+/* Never split a link in a table, a command, or an email address. */
+[data-blume-doc-grid] .prose :is(td a, td code, a[href^="mailto:"]) {
+  white-space: nowrap;
+}
+
+/* Three columns don't fit a phone: stack each row, question first. */
+@media (max-width: 40rem) {
+  [data-blume-doc-grid] .prose table:has(th:nth-child(3)) {
+    &,
+    & tbody {
+      display: block;
+    }
+
+    & thead {
+      display: none;
+    }
+
+    & tr {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 0.375rem 1rem;
+      padding: 0.875rem 1rem;
+    }
+
+    & td {
+      padding: 0;
+      border: 0;
+    }
+
+    & td:first-child {
+      flex-basis: 100%;
+    }
+  }
+}
+
+/* Components bring their own colors and measure. */
+[data-blume-doc-grid] .prose .not-prose {
+  color: var(--sc-ink);
+}
+
+[data-blume-doc-grid] .prose > h2 {
+  counter-increment: sc-section;
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+  margin-block: 5rem 1.5rem;
+  font-size: clamp(1.75rem, 4vw, 2.25rem);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1.1;
+}
+
+[data-blume-doc-grid] .prose > h2::before {
+  content: "§" counter(sc-section, decimal-leading-zero) / "";
+  flex: none;
+  color: var(--sc-label);
+  font-family: var(--blume-font-mono);
+  font-size: 0.6875rem;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+[data-blume-doc-grid] .prose > h2::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--sc-rule);
+}
+
+/* The hover "#" must not push the rule away from the title. */
+[data-blume-doc-grid] .prose > h2 a.blume-heading-anchor {
+  position: relative;
+}
+
+[data-blume-doc-grid] .prose > h2 a.blume-heading-anchor::after {
+  position: absolute;
+  margin-inline-start: 0.15em;
+  background: var(--sc-paper);
+}
+
+[data-blume-doc-grid] .prose > :is(p, ul, ol):not(.not-prose) {
+  max-width: 44rem;
+  color: var(--sc-label-strong);
+}
+
+/* ------------------------------------------------------------------ marks --
+   Company mark: a panel with four screws and a dial. Hovering turns the dial. */
+.logo-dial {
+  transform-box: view-box;
+  transform-origin: 24px 24px;
+  transition: transform 320ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+a:has(.logo-svg):hover .logo-dial {
+  transform: rotate(90deg);
+}
+
+/* Product marks, on a 48px grid. Each moves the
+   way its object would. Markup: components/product-icons.ts */
+.mark-ink {
   fill: none;
-  transition:
-    stroke-dashoffset 200ms ease,
-    opacity 200ms ease;
+  stroke: currentColor;
 }
 
-.logo-settled {
-  fill: #b45309;
-  transition: transform 200ms ease;
-  transform-origin: center;
-}
-
-a:has(.logo-svg):hover .logo-ring {
-  stroke-dashoffset: 0;
-  opacity: 0.9;
-}
-
-a:has(.logo-svg):hover .logo-settled {
-  transform: scale(1.08);
-}
-
-:root[data-theme="dark"] .logo-ring {
-  stroke: #fafafa;
-}
-
-:root[data-theme="dark"] .logo-settled {
-  fill: #fbbf24;
-}
-
-/* Codemap — zinc frame + blue select (from codemap docs / prior hub icons).
-   Frame uses the static hub stroke color at full strength (not the topbar 0.55 opacity). */
-.logo-frame {
-  fill: none;
-  stroke: #71717a;
-  transition:
-    stroke-width 200ms ease,
-    stroke 200ms ease;
-}
-
-.logo-select {
-  fill: #1d4ed8;
+.mark-move {
   transform-box: fill-box;
   transform-origin: center;
-  transition: transform 220ms cubic-bezier(0.34, 1.56, 0.64, 1);
+  transition: transform 240ms cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
-a:has(.logo-svg):hover .logo-frame {
-  stroke-width: 2.35;
-  stroke: #52525b;
+.mark-dial {
+  transform-box: view-box;
+  transform-origin: 24px 24px;
+  transition: transform 320ms cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
-a:has(.logo-svg):hover .logo-select {
-  transform: translate(-2.25px, -2.25px);
+:is(a, li, article):has(.mark-svg):hover .mark-press {
+  transform: scale(0.84);
 }
 
-:root[data-theme="dark"] .logo-frame {
-  stroke: #a1a1aa;
+:is(a, li, article):has(.mark-svg):hover .mark-dial {
+  transform: rotate(90deg);
 }
 
-:root[data-theme="dark"] a:has(.logo-svg):hover .logo-frame {
-  stroke: #d4d4d8;
+:is(a, li, article):has(.mark-svg):hover .mark-open {
+  transform: translateX(2px);
 }
 
-:root[data-theme="dark"] .logo-select {
-  fill: #60a5fa;
+:is(a, li, article):has(.mark-svg):hover .mark-close {
+  transform: translateX(-2px);
 }
 
-/* Lossless — zinc brackets + violet node (from lossless docs). */
-.logo-tick-out,
-.logo-open,
-.logo-close {
-  transition: transform 220ms ease;
+:is(a, li, article):has(.mark-svg):hover .mark-draw {
+  animation: mark-draw 420ms ease-out;
 }
 
-.logo-node {
-  fill: #6d28d9;
-  transform-box: fill-box;
-  transform-origin: center;
-  transition: transform 220ms cubic-bezier(0.34, 1.56, 0.64, 1);
+@keyframes mark-draw {
+  from {
+    stroke-dashoffset: 100;
+  }
 }
 
-a:has(.logo-svg):hover .logo-tick-out:nth-of-type(1) {
-  transform: translateX(-2.2px);
+@media (prefers-reduced-motion: reduce) {
+  .mark-draw {
+    animation: none !important;
+  }
+
+  .logo-dial,
+  .mark-move,
+  .mark-dial,
+  .sc-key {
+    transition: none;
+  }
 }
 
-a:has(.logo-svg):hover .logo-tick-out:nth-of-type(2) {
-  transform: translateX(2.2px);
-}
-
-a:has(.logo-svg):hover .logo-open {
-  transform: translateX(-1.1px);
-}
-
-a:has(.logo-svg):hover .logo-close {
-  transform: translateX(1.1px);
-}
-
-a:has(.logo-svg):hover .logo-node {
-  transform: scale(1.16);
-}
-
-:root[data-theme="dark"] .logo-node {
-  fill: #c4b5fd;
-}
-
-/* Invert via data-theme (not prefers-color-scheme). */
+/* Experience logos: invert via data-theme (not prefers-color-scheme). */
 :root[data-theme="dark"] .logo-tone-dark {
   filter: invert(1);
 }
@@ -182,18 +517,14 @@ a:has(.logo-svg):hover .logo-node {
 }
 
 /* Cmd+K: cancel Blume's icon `mt-0.5` on product marks so they sit on the label midline. */
-blume-search [data-blume-search-results] span.shrink-0:has(.logo-svg) {
+blume-search [data-blume-search-results] span.shrink-0:has(.mark-svg) {
   align-self: center;
   margin-top: 0;
   line-height: 0;
 }
 
-blume-search [data-blume-search-results] .logo-svg {
+blume-search [data-blume-search-results] .mark-svg {
   display: block;
-  width: 1rem;
-  height: 1rem;
-}
-
-.landing-gutter {
-  padding-inline: max(1.5rem, calc((100vw - 72.5rem) / 2));
+  width: 1.125rem;
+  height: 1.125rem;
 }

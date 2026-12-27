@@ -1,7 +1,7 @@
 name: Deploy docs
 
 # Domain-root FTPS upload of dist/. Never set dangerous-clean-slate — it ignores exclude
-# and would wipe /codemap /persist /layers /lossless. Trigger: workflow_dispatch or merged PR + `docs` label.
+# and would wipe /codemap /persist /layers /lossless /verdict. Trigger: workflow_dispatch or merged PR + `docs` label.
 on:
   workflow_dispatch:
   pull_request:
@@ -77,4 +77,6 @@ jobs:
             lossless/**
             persist
             persist/**
+            verdict
+            verdict/**
             # NOTE: .well-known IS uploaded (merge only; remote-only files kept).

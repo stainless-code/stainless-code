@@ -1,0 +1,52 @@
+---
+import { COMPANY, MAINTAINER } from "../company.ts";
+---
+
+<div class="not-prose plates">
+  <div class="sc-plate">
+    <span class="sc-tag">A · On GitHub</span>
+    <p>
+      Bugs, ideas and pull requests go in the tool’s own repo, where everyone
+      can follow along.
+    </p>
+    <a class="sc-link" href={COMPANY.orgUrl} rel="noreferrer">
+      {COMPANY.orgUrl.replace("https://", "")} ↗
+    </a>
+  </div>
+  <div class="sc-plate-ink">
+    <span class="sc-tag">B · By email</span>
+    <p>
+      For client work, sponsorship and partnerships. A few lines about what you
+      need are enough.
+    </p>
+    <a class="sc-link" href={`mailto:${MAINTAINER.email}`}>
+      {MAINTAINER.email}
+    </a>
+  </div>
+</div>
+
+<style>
+  .plates {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+    gap: 1rem;
+  }
+
+  .plates > div {
+    display: flex;
+    flex-direction: column;
+    gap: 0.875rem;
+    padding: 1.375rem 1.5rem;
+  }
+
+  p {
+    flex: 1;
+    margin: 0;
+    font-size: 1.0625rem;
+    line-height: 1.45;
+  }
+
+  .sc-link {
+    overflow-wrap: anywhere;
+  }
+</style>

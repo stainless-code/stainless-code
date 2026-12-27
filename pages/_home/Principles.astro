@@ -1,51 +1,68 @@
 ---
 const principles = [
   {
-    title: "Sharp contracts.",
-    body: "Public APIs you can pin and reason about. Clear surfaces beat sprawling frameworks.",
+    title: "Yours to run.",
+    body: "Everything runs on your machine or inside your app. Nothing reports back to Stainless Code.",
   },
   {
-    title: "Independent libraries.",
-    body: "Pick what you need. MIT-licensed, no forced stack, no platform lock-in.",
+    title: "One at a time.",
+    body: "Each tool works on its own. Take the one you need and leave the rest of your stack alone.",
   },
   {
-    title: "Built for agents too.",
-    body: "Machine-readable docs and predictable packages where agents work — not just humans reading guides.",
+    title: "Agents can read it.",
+    body: "Every tool publishes an llms.txt, and its docs are also available as plain Markdown.",
   },
 ] as const;
 ---
 
-<section aria-labelledby="principles-heading" class="landing-gutter">
-  <div class="mx-auto max-w-[1160px]">
-  <div class="mx-auto max-w-2xl text-center">
-    <h2
-      class="font-medium text-3xl tracking-tight sm:text-4xl"
-      id="principles-heading"
-    >
-      Why Stainless Code.
-    </h2>
-    <p class="mx-auto mt-4 max-w-lg text-balance text-muted-foreground">
-      How we ship open-source TypeScript and JavaScript libraries — without the
-      platform pitch.
-    </p>
-  </div>
-
-  <ol class="mx-auto mt-10 grid max-w-5xl gap-6 sm:grid-cols-3">
-    {
-      principles.map((principle, index) => (
-        <li class="rounded-blume border border-border p-5 text-start">
-          <p class="font-mono text-muted-foreground text-xs tracking-wider">
-            {String(index + 1).padStart(2, "0")}
-          </p>
-          <h3 class="mt-3 font-medium text-lg tracking-tight">
-            {principle.title}
-          </h3>
-          <p class="mt-2 text-muted-foreground text-sm leading-relaxed">
-            {principle.body}
-          </p>
-        </li>
-      ))
-    }
+<section aria-labelledby="principles-heading">
+  <h2 class="sc-section-title" id="principles-heading">
+    Why Stainless Code
+  </h2>
+  <ol>
+    {principles.map((principle, index) => (
+      <li class={index === 2 ? "sc-plate-ink" : "sc-plate"}>
+        <span aria-hidden="true" class="sc-tag">
+          {String.fromCharCode(65 + index)}
+        </span>
+        <h3>{principle.title}</h3>
+        <p>{principle.body}</p>
+      </li>
+    ))}
   </ol>
-  </div>
 </section>
+
+<style>
+  ol {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+    gap: 1rem;
+    margin: 1.75rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  li {
+    display: flex;
+    flex-direction: column;
+    padding: 1.375rem 1.5rem 1.5rem;
+  }
+
+  h3 {
+    margin: 2.5rem 0 0;
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+  }
+
+  p {
+    margin: 0.625rem 0 0;
+    font-size: 1rem;
+    line-height: 1.45;
+  }
+
+  .sc-plate p {
+    color: var(--sc-label-strong);
+  }
+</style>

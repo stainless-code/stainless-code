@@ -1,0 +1,45 @@
+---
+/** 9×9 pixel display. Unlit cells stay faintly visible, like a real matrix. */
+interface Props {
+  rows: readonly string[];
+}
+
+const { rows } = Astro.props;
+const CELL = 10;
+const GAP = 1.6;
+const size = rows.length * CELL + (rows.length - 1) * GAP;
+const cells = rows.flatMap((row, y) =>
+  Array.from(row, (cell, x) => ({
+    lit: cell === "#",
+    x: x * (CELL + GAP),
+    y: y * (CELL + GAP),
+  })),
+);
+---
+
+<svg aria-hidden="true" class="pixels" viewBox={`0 0 ${size} ${size}`}>
+  {cells.map((cell) => (
+    <rect
+      class={cell.lit ? "lit" : undefined}
+      height={CELL}
+      rx="1.4"
+      width={CELL}
+      x={cell.x}
+      y={cell.y}
+    />
+  ))}
+</svg>
+
+<style>
+  .pixels {
+    display: block;
+    width: 100%;
+    overflow: visible;
+    fill: rgb(255 255 255 / 0.045);
+  }
+
+  .lit {
+    fill: var(--pixel, #5c5c58);
+    transition: fill 160ms ease;
+  }
+</style>

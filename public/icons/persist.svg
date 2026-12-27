@@ -1,13 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" class="logo-svg" aria-hidden="true">
-  <circle
-    class="logo-ring"
-    cx="12"
-    cy="12"
-    r="9"
-    stroke-width="1.75"
-    stroke-dasharray="4 3"
-    stroke-dashoffset="6"
-    opacity="0.55"
-  />
-  <circle class="logo-settled" cx="12" cy="12" r="4.5" />
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none"><style>.ink{stroke:#111}@media (prefers-color-scheme:dark){.ink{stroke:#ededea}}</style><circle class="ink" cx="24" cy="24" r="17" stroke-width="2.5" stroke-dasharray="2.6 4.1" stroke-linecap="round"/><circle class="ink" cx="24" cy="24" r="9.5" stroke-width="2.5"/><g><path d="M24 24v-7" stroke="#e3a600" stroke-width="3" stroke-linecap="round"/><circle cx="24" cy="24" r="2" fill="#e3a600"/></g></svg>
