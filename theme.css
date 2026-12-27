@@ -528,3 +528,48 @@ blume-search [data-blume-search-results] .mark-svg {
   width: 1.125rem;
   height: 1.125rem;
 }
+
+/* Question-and-answer tables in one section. Rows are grids so the columns line
+ * up from group to group; on a phone the answer sits under its question. The
+ * header repeats in every group, so it stays for screen readers only. */
+[data-blume-doc-grid] .prose .sc-asks {
+  & table,
+  & tbody {
+    display: block;
+  }
+
+  & thead {
+    position: absolute;
+    overflow: hidden;
+    width: 1px;
+    height: 1px;
+    clip-path: inset(50%);
+  }
+
+  & tr {
+    display: grid;
+    grid-template-columns: 18rem minmax(0, 1fr);
+    align-items: baseline;
+    gap: 0.375rem 1.5rem;
+    padding: 0.875rem 1rem;
+  }
+
+  & td {
+    padding: 0;
+    border: 0;
+  }
+
+  @media (max-width: 48rem) {
+    & tr {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+}
+
+/* The page keeps its top 4.5rem clear (Blume's scroll-padding-top) so headings
+ * don't land behind the header. The header's own controls sit in that strip,
+ * and focusing one would scroll the page up to "reveal" it, again on every
+ * click. This cancels the padding for them: they are always in view. */
+.sc-header :is(a, button, input) {
+  scroll-margin-top: -4.5rem;
+}

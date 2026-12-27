@@ -3,6 +3,13 @@
  * The tool selector. Keys drive one screen: every screen is in the
  * HTML and stacked in one grid cell, so it works for crawlers and without
  * scripts, and switching never shifts the layout.
+ *
+ * A press selects; hover only wakes the key. If hover selected, moving from a
+ * key to its Docs link would cross other keys and swap the screen on the way.
+ *
+ * Until someone takes over, the panel shows each tool once and stops where it
+ * began. The readout bar is the timer: its CSS animation drives the tour, so
+ * pausing the animation pauses the tour.
  */
 import PixelGlyph from "../../components/panel/PixelGlyph.astro";
 import SteelPanel from "../../components/panel/SteelPanel.astro";
@@ -135,7 +142,28 @@ import { PRODUCTS } from "./products.ts";
     width: 1.5rem;
     height: 4px;
     border-radius: 2px;
-    background: var(--accent);
+    background: linear-gradient(var(--accent), var(--accent)) no-repeat
+      rgb(255 255 255 / 0.16);
+  }
+
+  /* Long enough to read the longest screen at an easy pace. */
+  :global(.library-panel[data-tour]) .screen[data-active] .readout::before {
+    animation: tour 7s linear both;
+  }
+
+  :global(.library-panel[data-tour="paused"])
+    .screen[data-active]
+    .readout::before {
+    animation-play-state: paused;
+  }
+
+  @keyframes tour {
+    from {
+      background-size: 0 100%;
+    }
+    to {
+      background-size: 100% 100%;
+    }
   }
 
   .screen h2 {
@@ -228,6 +256,7 @@ import { PRODUCTS } from "./products.ts";
     display: flex;
     flex-direction: column;
     gap: 0.625rem;
+    cursor: pointer;
     text-align: start;
   }
 
@@ -263,7 +292,7 @@ import { PRODUCTS } from "./products.ts";
   }
 
   .key:active .glass {
-    transform: scale(0.975);
+    transform: scale(0.955);
   }
 
   /* The diagonal reflection. */
@@ -341,12 +370,29 @@ import { PRODUCTS } from "./products.ts";
     font-weight: 500;
   }
 
-  /* The selected key is the lit one, so the panel reads at rest and on touch. */
+  /* Hover wakes a key: a dim glow that says "press me", not "selected". */
+  @media (hover: hover) {
+    .key:hover:not([aria-selected="true"]) {
+      --pixel: color-mix(in srgb, var(--accent) 45%, #5a5a56);
+
+      & .led {
+        background: color-mix(in srgb, var(--accent) 55%, #3a3a37);
+      }
+
+      & .spec {
+        color: #b5b5b0;
+      }
+    }
+  }
+
+  /* The selected key is lit and stays pressed in, so the panel reads at rest
+   * and on touch. */
   .key[aria-selected="true"] {
     --pixel: var(--accent);
   }
 
   .key[aria-selected="true"] .glass {
+    transform: scale(0.975);
     box-shadow:
       inset 0 0 0 1px color-mix(in srgb, var(--accent) 33%, transparent),
       inset 0 1px 2px rgb(0 0 0 / 0.5),
@@ -428,8 +474,8 @@ import { PRODUCTS } from "./products.ts";
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .key:active .glass {
-      transform: none;
+    .glass {
+      transition: none;
     }
   }
 </style>
@@ -491,7 +537,6 @@ import { PRODUCTS } from "./products.ts";
       key.addEventListener("focus", () => select(key));
       key.addEventListener("pointerenter", (event) => {
         if (event.pointerType === "mouse") {
-          select(key);
           trace(key);
         }
       });
@@ -508,6 +553,68 @@ import { PRODUCTS } from "./products.ts";
           keys[target]?.focus();
         }
       });
+    }
+
+    const startTour = () => {
+      // Every reason to hold still. The tour runs only when none is left.
+      const holds = new Set<string>(["offscreen"]);
+      const control = new AbortController();
+      const { signal } = control;
+      const update = () => {
+        panel.dataset.tour = holds.size > 0 ? "paused" : "running";
+      };
+      const hold = (reason: string, on: boolean) => {
+        holds[on ? "add" : "delete"](reason);
+        update();
+      };
+      const inView = new IntersectionObserver(
+        ([entry]) => hold("offscreen", !entry?.isIntersecting),
+        { threshold: 0.6 },
+      );
+      const stop = () => {
+        control.abort();
+        inView.disconnect();
+        delete panel.dataset.tour;
+      };
+
+      let shown = 0;
+      panel.addEventListener(
+        "animationend",
+        (event) => {
+          if (!event.animationName.includes("tour")) {
+            return;
+          }
+          shown += 1;
+          select(keys[shown % keys.length]!);
+          if (shown === keys.length) {
+            stop();
+          }
+        },
+        { signal },
+      );
+      panel.addEventListener(
+        "pointerenter",
+        (event) => event.pointerType === "mouse" && hold("hover", true),
+        { signal },
+      );
+      panel.addEventListener("pointerleave", () => hold("hover", false), {
+        signal,
+      });
+      document.addEventListener(
+        "visibilitychange",
+        () => hold("hidden", document.hidden),
+        { signal },
+      );
+      // A press or a focused control means the visitor has taken over.
+      panel.addEventListener("pointerdown", stop, { signal });
+      panel.addEventListener("focusin", stop, { signal });
+
+      update();
+      inView.observe(panel);
+    };
+
+    if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      startTour();
     }
 
     const announce = panel.querySelector("[data-copy-announce]");

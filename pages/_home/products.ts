@@ -118,9 +118,9 @@ export const PRODUCTS = [
     kind: "Review",
     question: "Can this merge?",
     pitch:
-      "For pull requests on GitHub, GitLab and Forgejo, with the coding agent you already use.",
+      "Use it from the terminal, a web dashboard, your editor, CI or your own code. Runs dozens of agents, on GitHub, GitLab, Forgejo, Bitbucket and Azure DevOps.",
     detail:
-      "Your own agent reviews the pull request. Verdict records how each finding was checked and gives CI a pass or a fail.",
+      "Your call. Verdict is an open toolkit for every step of the review, from reading the diff to passing or failing CI. Bring your own agent and decide what blocks a merge.",
     command: "npm i -g @stainless-code/verdict",
     href: "https://stainless-code.com/verdict",
     github: "https://github.com/stainless-code/verdict",

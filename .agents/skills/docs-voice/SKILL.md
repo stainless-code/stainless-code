@@ -39,6 +39,9 @@ One developer talking to another: concrete, dry, honest about scope. If a visito
 - Don't restate the frontmatter `description` in the first body sentence on MDX pages.
 - Don't enumerate the current package set in brand beat, site description, or hero copy. The hero panel and footer list packages from `pages/_home/products.ts`; never type names by hand. Never number or count products: more are coming, and a count tells a visitor nothing.
 - Don't advertise hosting topology or the docs framework in capacity / SEO / public copy.
+- **Equal treatment on Tools.** Every tool gets the same section: when to use it, when not to, the questions it answers, a docs link. Never deepen one tool without the others.
+- Read the tool's own repo (why, guides, limits) before writing about it, and check claims against the released version. Don't imply anything about other tools.
+- Don't sell a default or a setting ("two reviewers", "runs every hour"). Users can change it and a release can too. Say what holds in every configuration.
 - Don't manufacture social proof, download counts, partner logos, or maturity adjectives ("production-grade", "battle-tested", "world-class").
 - Don't hype ("blazing-fast", "revolutionary", "AI-powered" as decoration).
 - Don't apologize for scope with "small" / "tiny" / "little".
