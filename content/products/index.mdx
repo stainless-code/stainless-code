@@ -16,19 +16,128 @@ Find your question, then open the tool that answers it.
 
 | Question | Tool | Install |
 | -------- | ---- | ------- |
-| Who calls this function? | [**Codemap**](https://stainless-code.com/codemap) | `npm i -g @stainless-code/codemap` |
-| Is my saved state back yet? | [**Persist**](https://stainless-code.com/persist) | `npm i @stainless-code/persist` |
-| Can I open a dialog from here? | [**Layers**](https://stainless-code.com/layers) | `npm i @stainless-code/layers` |
-| What did we decide earlier? | [**Lossless**](https://stainless-code.com/lossless) | `pi install npm:pi-lossless` |
-| Can this merge? | [**Verdict**](https://stainless-code.com/verdict) | `npm i -g @stainless-code/verdict` |
+| [Who calls this function?](#codemap) | [**Codemap**](https://stainless-code.com/codemap) | `npm i -g @stainless-code/codemap` |
+| [Is my saved state back yet?](#persist) | [**Persist**](https://stainless-code.com/persist) | `npm i @stainless-code/persist` |
+| [Can I open a dialog from here?](#layers) | [**Layers**](https://stainless-code.com/layers) | `npm i @stainless-code/layers` |
+| [What did we decide earlier?](#lossless) | [**Lossless**](https://stainless-code.com/lossless) | `pi install npm:pi-lossless` |
+| [Can this merge?](#verdict) | [**Verdict**](https://stainless-code.com/verdict) | `npm i -g @stainless-code/verdict` |
 
-## When to use each
+## Codemap
 
-- **Codemap.** Your agent keeps opening files to find out where things are defined, imported or called. Codemap answers from an index, with ready-made recipes or your own SQL.
-- **Persist.** State has to survive a reload, and you don’t want to solve that again for every store. It also handles migrations, expiry and syncing between tabs. For one store in localStorage, the store’s own plugin is enough.
-- **Layers.** Dialogs open from more than one place, stack on top of each other, or have to return an answer. For a single dialog in a single component, a plain component is simpler.
-- **Lossless.** Your agent sessions run long enough to hit the context limit, and what was said early on still matters. It runs in Pi and OpenCode.
-- **Verdict.** You want a review before you merge, from the agent you already have, with every finding graded by how it was checked. The same tool can block the merge in CI.
+Your agent keeps opening files to find out where things are and what uses them. Codemap keeps an index of your TypeScript, JavaScript and CSS, so one question gets one answer. It gives you facts, and you decide what they mean. For other languages, or for types while you edit, use a language server.
+
+<div class="sc-asks">
+
+| Question | Answer |
+| -------- | ------ |
+| Who calls this function? | `codemap impact` lists the callers and everything that depends on them. |
+| Where is it defined? | `codemap show` gives the file and the lines, with the code if you want it. |
+| Where does this error come from? | `codemap search` finds the text and names the function it is in. |
+| Which tests should I run? | `codemap affected` follows the imports from your changed files to the tests that reach them. |
+| What did this branch really change? | `codemap changes` lists changed functions, new signatures, who uses them, and size and complexity before and after. |
+| Can I rename this everywhere? | `codemap rename` shows the edits first and lists the uses it can’t change. Nothing is written until you say so. |
+| Is anything here unused? | `codemap query` has ready-made recipes for unused exports, copied code, import cycles and more. |
+| What if there is no command for it? | Ask in SQL. Every recipe shows its own, so you can copy one and change it. |
+| How do I stop it getting worse? | `codemap gate` fails CI on limits you set, such as new import cycles. There are none until you add them. |
+| Can my agent use it? | `codemap agents install` adds a skill, and an MCP server if you want one. |
+
+</div>
+
+[Read the Codemap docs](https://stainless-code.com/codemap)
+
+## Persist
+
+State has to survive a reload, and you don’t want to solve that again for every store. Persist sits between any store and any storage, so you can change one without touching the other. For one store in localStorage, the store’s own plugin is enough.
+
+<div class="sc-asks">
+
+| Question | Answer |
+| -------- | ------ |
+| Is my saved state back yet? | `useHydrated` tells your UI when it is, so nothing flashes empty. For React, Vue, Svelte, Solid, Angular, Preact, Lit and Alpine. |
+| Does it work with my store? | Zustand, Redux, Pinia, Jotai, Valtio, MobX and TanStack Store, or anything you can read, write and subscribe to. |
+| Where can I save it? | localStorage, sessionStorage, IndexedDB, files in Node, and AsyncStorage, MMKV or Secure Store in React Native. A backend of your own takes three methods. |
+| What if the shape changes? | `version` and `migrate` bring old data up to date. |
+| What if the saved data is old or broken? | `maxAge` and `buster` expire it. A schema check throws away what doesn’t fit. |
+| Will my other tabs know? | `crossTab` keeps them in sync, over IndexedDB too. |
+| Can I encrypt it? | Wrap any text storage with encryption, compression or both. |
+| What if storage is full? | `retryWrite` lets you save less and try again, or give up. |
+| How do I clear everything at logout? | Put your stores in one registry and call `clearAll`. |
+
+</div>
+
+[Read the Persist docs](https://stainless-code.com/persist)
+
+## Layers
+
+Dialogs open from more than one place, stack on top of each other, or have to return an answer. A dialog is an async function you forgot to `await`, and Layers lets you await it. Focus and accessibility stay with your components. For a single dialog in a single component, a plain component is simpler.
+
+<div class="sc-asks">
+
+| Question | Answer |
+| -------- | ------ |
+| Can I open a dialog from here? | Yes. `open` works from a component, a route guard or any other code. |
+| What did they pick? | `await` it. The answer comes back typed, on the line that asked. |
+| What if two open at once? | Let them stack, or set the stack to `serial` and they wait in line. |
+| What if a dialog opens another? | A layer group ties them together, so closing the first closes the rest. |
+| What about unsaved changes? | `addBlocker` can stop a close until the user confirms. |
+| Can a toast update itself? | `upsert` reuses the one on screen, and `update` changes it live. Good for progress bars. |
+| Can it animate out? | Set an exit delay, and it stays mounted until the animation is done. |
+| Will it look like my app? | It has no markup or styles. Use your own components, or follow the guides for Base UI and React Aria. |
+| Does it work with my framework? | React, Vue, Svelte, Solid, Angular, Preact, Lit and Alpine, on a core with no dependencies. |
+| Why is this dialog stuck? | A devtools panel for React shows every stack and queue, and can force a dialog closed. |
+
+</div>
+
+[Read the Layers docs](https://stainless-code.com/layers)
+
+## Lossless
+
+Your agent sessions run long enough to hit the context limit, and what was said early on still matters. Lossless keeps every message, shows the model summaries of the older ones, and lets it go back to the originals. It runs in Pi and OpenCode.
+
+<div class="sc-asks">
+
+| Question | Answer |
+| -------- | ------ |
+| What did we decide earlier? | `lcm_grep` searches the whole session, including what has left the context. |
+| What was actually said? | `lcm_expand_query` reads the original messages and answers from them. |
+| Is this summary worth opening? | `lcm_describe` shows what it covers and how many tokens the originals would cost. |
+| What about last week’s session? | The same search reaches your recent sessions. It only reads them, and adds nothing to this one by itself. |
+| What if the context fills up? | Older messages become summaries that point back to the originals. The stored text never changes. |
+| What is it doing right now? | `/lcm status` in Pi and `/lossless-status` in OpenCode. |
+| Can I take my history with me? | Export writes every message word for word, and backup copies the whole store. |
+| Where does it all live? | In one SQLite file per session, on your machine. It is plain text, so treat it like the session itself. |
+
+</div>
+
+In OpenCode, install it with `opencode plugin add opencode-lossless`.
+
+[Read the Lossless docs](https://stainless-code.com/lossless)
+
+## Verdict
+
+You want a review before you merge, or before you open the pull request. Verdict is a toolkit for the whole review: run one command on its own, or chain them together. It uses the agent you already have, with no subscription or per-review fee. A pull request can’t change the rules it is judged by. To try it, run `verdict demo` with a public GitHub pull request.
+
+<div class="sc-asks">
+
+| Question | Answer |
+| -------- | ------ |
+| Can this merge? | `verdict gate` passes or fails CI on what you choose: severity, risk, open threads or files nobody read. |
+| Is my change ready? | `verdict loop` reviews your working tree, has your agent fix what it finds, and reviews again. It never commits or pushes. |
+| What did this change get wrong? | `verdict run` puts your agent on the full diff, with rule packs for Go, TypeScript, Python, React, Rust, Java, SQL, Terraform and more. Add your own. |
+| Does it do what the issue asked? | `verdict fetch` brings in the linked GitHub issue or your own spec, so the change is checked against it. |
+| What else could this break? | `verdict index` finds callers, tests worth reading, owners, and files that usually change together. |
+| What did my other scanners find? | `verdict ingest` adds results from Semgrep, CodeQL, Trivy and anything else that writes SARIF. |
+| Did the fix work? | `verdict verify` runs your check on the fixed code, in a sandbox if you want, and keeps the result. |
+| Who answers all these comments? | `verdict drain` has your agent draft the replies. You decide when they are posted. |
+| Do I have to say this every time? | `verdict learn` turns feedback into a rule for the next review, and keeps score of which rules are right. |
+| Would it have caught that bug? | `verdict backtest` finds past changes that probably caused bugs, reviews them again and scores the result. |
+| What does this cost? | `verdict report --cost` adds up the spend. Set a budget, and a run expected to go over it stops before it starts. |
+| Where can I see all of it? | `verdict serve` opens a web dashboard on your machine. `verdict dashboard` shows it in the terminal. |
+| Where does it plug in? | CI on GitHub, GitLab and Forgejo, your editor, any agent over MCP, and your own code in Go or TypeScript. |
+
+</div>
+
+[Read the Verdict docs](https://stainless-code.com/verdict)
 
 ## Older packages
 
