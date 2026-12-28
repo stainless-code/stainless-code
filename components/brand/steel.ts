@@ -183,8 +183,7 @@ const roundPath = (x: number, y: number, r: number): THREE.Path => {
   return path;
 };
 
-const plateShape = (radius: number): THREE.Shape => {
-  const edge = PLATE_HALF;
+const plateShape = (radius: number, edge = PLATE_HALF): THREE.Shape => {
   const inner = edge - radius;
   const shape = new THREE.Shape();
   shape.moveTo(-inner, -edge);
@@ -282,7 +281,7 @@ export const createSteelStage = (canvas: HTMLCanvasElement): SteelStage => {
         .replace("#include <common>", "#include <common>\nvarying vec3 vLean;")
         .replace(
           "#include <begin_vertex>",
-          "#include <begin_vertex>\nvLean = normalMatrix * vec3(position.xy * 0.011, 0.0) * smoothstep(0.7, 1.0, normal.z);",
+          "#include <begin_vertex>\nvLean = normalMatrix * vec3(position.xy * 0.011, 0.0) * smoothstep(0.7, 1.0, abs(normal.z));",
         );
       shader.fragmentShader = shader.fragmentShader
         .replace("#include <common>", "#include <common>\nvarying vec3 vLean;")
@@ -345,6 +344,22 @@ export const createSteelStage = (canvas: HTMLCanvasElement): SteelStage => {
     );
     slot.position.set(x, y, 5.62);
     slot.rotation.z = x * y > 0 ? 0.7 : -0.5;
+  };
+
+  /**
+   * Closes an engraved plate from behind: a steel cover, and the dark floor you
+   * see through the cuts. Every face gets a depth of its own. Two at the same
+   * depth flicker.
+   */
+  const addBack = (radius: number, steel: THREE.Material, floor: string) => {
+    const inset = 1.6;
+    const cover = add(
+      solid(plateShape(radius - inset, PLATE_HALF - inset), 1.5, 0.3, 3),
+      steel,
+    );
+    cover.position.z = -0.6;
+    const floorMesh = add(new THREE.BoxGeometry(51, 51, 1), matte(floor));
+    floorMesh.position.z = 1;
   };
 
   /** Light spilling over the edges of the lit part, never over the part. */
@@ -443,8 +458,7 @@ export const createSteelStage = (canvas: HTMLCanvasElement): SteelStage => {
     for (const post of posts) {
       add(solid(post, 7, 0.42, 5), steel);
     }
-    const floor = add(new THREE.BoxGeometry(51, 51, 1.5), matte("#1b1b1a"));
-    floor.position.z = 0.75;
+    addBack(14, steel, "#1b1b1a");
 
     const inlay = (drawn: Shape, order: number, role: "body" | "answer") => {
       const { outline, islands } = cut(drawn);
@@ -538,15 +552,12 @@ export const createSteelStage = (canvas: HTMLCanvasElement): SteelStage => {
     pointer.closePath();
 
     const inkSteel = "#4c4c4a";
-    add(
-      solid(plate, engraved ? 7 : 10, 0.42, 5),
-      metal(black ? (engraved ? BLACK_STEEL : inkSteel) : STEEL, {
-        roughness: black ? 0.46 : 0.4,
-      }),
-    );
+    const steel = metal(black ? (engraved ? BLACK_STEEL : inkSteel) : STEEL, {
+      roughness: black ? 0.46 : 0.4,
+    });
+    add(solid(plate, engraved ? 7 : 10, 0.42, 5), steel);
     if (engraved) {
-      const floor = add(new THREE.BoxGeometry(46, 46, 1.5), matte("#0c0c0c"));
-      floor.position.z = 0.75;
+      addBack(10 * unit, steel, "#0c0c0c");
     }
     const base = engraved ? 1.5 : 0;
     const knobColor = black ? (engraved ? "#8f8f8b" : inkSteel) : "#343433";
