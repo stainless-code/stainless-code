@@ -56,7 +56,8 @@ One developer talking to another: concrete, dry, honest about scope. If a visito
   "Open-source tools for developers and their agents. Each one answers a question you keep asking, like who calls this function or can this merge."
 - **Why principles (landing + About):** Yours to run. One at a time. Agents can read it.
 - **Public word for the products:** "tools". "Library" only where a page is about one that is.
-- **Product signature:** "by Stainless Code", next to the mark wherever images work, as plain text elsewhere (terminals, npm). Outlined files: `public/brand/by-stainless-code.svg` (light) and `by-stainless-code-dark.svg`.
+- **Product signature:** the navigation bar of a product site shows the company mark, a divider, then the product logo. No "by" line next to it. Where images do not work (terminals, npm), write "by Stainless Code".
+- **Logos:** `/brand` is the reference. Every mark is drawn once in `components/brand/drawings.ts`; downloads live in `public/brand/stainless-code/`.
 - **Product copy** lives in `pages/_home/products.ts`. Don’t paste `llms.txt` blurbs here: they are written for people already in the docs.
 
 ## Verify

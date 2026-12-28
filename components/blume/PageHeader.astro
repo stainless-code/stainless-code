@@ -9,11 +9,13 @@ import { HUB_PAGES } from "../pages.ts";
 interface Props {
   page: { title: string; description?: string };
   route: string;
+  /** Second line, for pages that are not in `HUB_PAGES`. */
+  line?: string;
 }
 
-const { page, route } = Astro.props;
+const { page, route, line } = Astro.props;
 
-const secondLine = HUB_PAGES.find((hub) => hub.href === route)?.line;
+const secondLine = line ?? HUB_PAGES.find((hub) => hub.href === route)?.line;
 ---
 
 <header class="page-header">
@@ -23,7 +25,9 @@ const secondLine = HUB_PAGES.find((hub) => hub.href === route)?.line;
   </p>
   <div>
     {page.description && <p class="lead">{page.description}</p>}
-    <a href={`${route}.md`}>Read as Markdown ↗</a>
+    <a data-blume-visibility="web" href={`${route}.md`}>
+      Read as Markdown ↗
+    </a>
   </div>
 </header>
 

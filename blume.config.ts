@@ -49,6 +49,7 @@ export default defineConfig({
       { label: "Team", href: "/team" },
       { label: "Experience", href: "/experience" },
       { label: "Contact", href: "/contact" },
+      { label: "Brand", href: "/brand" },
     ],
     socials: {
       github: COMPANY.orgUrl,

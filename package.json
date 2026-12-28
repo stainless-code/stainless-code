@@ -22,10 +22,12 @@
     "validate": "blume validate"
   },
   "dependencies": {
-    "blume": "2.3.2"
+    "blume": "2.3.2",
+    "three": "0.187.0"
   },
   "devDependencies": {
     "@types/node": "^26.6.12",
+    "@types/three": "0.187.0",
     "husky": "9.1.7",
     "lint-staged": "17.7.1",
     "oxfmt": "0.84.0"

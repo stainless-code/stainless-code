@@ -1,0 +1,249 @@
+---
+/** The files: flat logo and wordmark, then every finish in steel. */
+import { brandFile, steelPicture } from "./files.ts";
+
+const flat = [
+  {
+    id: "logo",
+    width: 48,
+    title: "Logo",
+    lead: "For small places: browser tabs, avatars, and next to a tool’s name.",
+  },
+  {
+    id: "wordmark",
+    width: 257,
+    title: "Wordmark",
+    lead: "The logo with the name. Use this one when there is room.",
+  },
+];
+const inks = [
+  { ink: "black", name: "Black", use: "For light backgrounds." },
+  { ink: "white", name: "White", use: "For dark backgrounds." },
+];
+const steel = [
+  {
+    file: "engraved",
+    picture: "stainless-engraved",
+    name: "Engraved",
+    use: "Pages, posts and videos on a light background.",
+  },
+  {
+    file: "black-steel",
+    picture: "stainless-black",
+    name: "Black steel",
+    use: "The same piece for dark backgrounds.",
+    dark: true,
+  },
+  {
+    file: "milled",
+    picture: "stainless-milled",
+    name: "Milled",
+    use: "Solid steel, for when the logo stands alone.",
+  },
+  {
+    file: "ink-steel",
+    picture: "stainless-tinted",
+    name: "Ink steel",
+    use: "All black, with only the pointer in white.",
+  },
+  {
+    file: "icon-light",
+    picture: "stainless-icon-light",
+    name: "Icon, light",
+    use: "App icons, avatars and extension listings.",
+  },
+  {
+    file: "icon-dark",
+    picture: "stainless-icon-dark",
+    name: "Icon, dark",
+    use: "The same icon in black steel.",
+    dark: true,
+  },
+];
+---
+
+{flat.map(({ id, width, title, lead }) => (
+  <section aria-labelledby={`${id}-heading`}>
+    <h2 class="sc-section-title" id={`${id}-heading`}>
+      {title}
+    </h2>
+    <p class="lead">{lead}</p>
+    <ul class="two">
+      {inks.map(({ ink, name, use }) => (
+        <li class="sc-plate">
+          <div class:list={["ground", ink === "white" ? "dark" : "light"]}>
+            <img
+              alt={`Stainless Code ${id} in ${ink}`}
+              class={id}
+              height="48"
+              loading="lazy"
+              src={brandFile(`${id}-${ink}.svg`)}
+              width={width}
+            />
+          </div>
+          <h3>{name}</h3>
+          <p>{use}</p>
+          <div class="actions">
+            <button data-copy-svg={brandFile(`${id}-${ink}.svg`)} type="button">
+              Copy SVG
+            </button>
+            <a download href={brandFile(`${id}-${ink}.svg`)}>
+              SVG
+            </a>
+            <a download href={brandFile(`${id}-${ink}.png`)}>
+              PNG
+            </a>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </section>
+))}
+
+<section aria-labelledby="steel-heading">
+  <h2 class="sc-section-title" id="steel-heading">
+    In steel
+  </h2>
+  <p class="lead">
+    For large sizes, 48 pixels and up. Every file has a transparent background.
+  </p>
+  <ul class="three">
+    {steel.map(({ file, picture, name, use, dark }) => (
+      <li class="sc-plate">
+        <div class:list={["ground", dark ? "dark" : "paper"]}>
+          <img
+            alt={`Stainless Code logo, ${name.toLowerCase()}`}
+            class={file.startsWith("icon") ? "icon" : "steel"}
+            loading="lazy"
+            height={file.startsWith("icon") ? 256 : 400}
+            src={steelPicture(picture)}
+            width={file.startsWith("icon") ? 256 : 400}
+          />
+        </div>
+        <h3>{name}</h3>
+        <p>{use}</p>
+        <div class="actions">
+          <a download href={brandFile(`${file}.png`)}>
+            PNG
+          </a>
+        </div>
+      </li>
+    ))}
+  </ul>
+</section>
+
+<style>
+  .lead {
+    max-width: 44rem;
+    margin: 0.75rem 0 0;
+    color: var(--sc-label-strong);
+  }
+
+  ul {
+    display: grid;
+    gap: 1rem;
+    margin: 1.75rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .two {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  }
+
+  .three {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  }
+
+  li {
+    display: flex;
+    flex-direction: column;
+    padding: 0.4375rem;
+  }
+
+  .ground {
+    display: grid;
+    place-items: center;
+    height: 12rem;
+    margin-bottom: 0.875rem;
+    border-radius: 0.875rem;
+    box-shadow: inset 0 0 0 1px var(--sc-rule);
+  }
+
+  /* Fixed colors: these show the background each file is made for. */
+  .light {
+    background: #ffffff;
+  }
+
+  .paper {
+    background: #ededea;
+  }
+
+  .dark {
+    background: #111111;
+  }
+
+  .logo {
+    width: auto;
+    height: 4.5rem;
+  }
+
+  .wordmark {
+    width: auto;
+    height: 3.5rem;
+    max-width: 82%;
+  }
+
+  .steel {
+    width: auto;
+    height: 11rem;
+    filter: drop-shadow(0 12px 12px rgb(0 0 0 / 0.3));
+  }
+
+  .icon {
+    width: auto;
+    height: 8rem;
+    filter: drop-shadow(0 9px 9px rgb(0 0 0 / 0.25));
+  }
+
+  h3 {
+    margin: 0;
+    padding-inline: 0.75rem;
+    font-size: 1.0625rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+
+  li p {
+    flex: 1;
+    margin: 0.125rem 0 0;
+    padding-inline: 0.75rem;
+    color: var(--sc-label-strong);
+    font-size: 0.9375rem;
+    line-height: 1.4;
+  }
+
+  .actions {
+    display: flex;
+    gap: 0.25rem;
+    padding: 0.625rem 0.25rem 0.25rem;
+  }
+
+  .actions > * {
+    padding: 0.5rem 0.625rem;
+    border-radius: 0.5625rem;
+    cursor: pointer;
+    font-size: 0.875rem;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .actions > :first-child,
+  .actions > :hover {
+    background: color-mix(in srgb, var(--sc-ink) 8%, transparent);
+  }
+
+  .actions > :first-child:hover {
+    background: color-mix(in srgb, var(--sc-ink) 14%, transparent);
+  }
+</style>
