@@ -6,6 +6,18 @@
 Options -Indexes
 DirectoryIndex index.html
 
+# The addresses of the pages have no slash at the end, as their canonical links say. Apache
+# would add one for the folder; the last rule of this file serves the page instead.
+# Only for pages of this site: the folder of each tool has a .htaccess of its own, inherits
+# this one, and may need the slash.
+# Don't redirect /about/ to /about: browsers keep the old permanent redirect the other way,
+# and the two together are an endless loop.
+<IfModule mod_rewrite.c>
+<If "%{REQUEST_URI} =~ m#^/[^/]+$# && -f '%{DOCUMENT_ROOT}%{REQUEST_URI}/index.html' && ! -f '%{DOCUMENT_ROOT}%{REQUEST_URI}/.htaccess'">
+  DirectorySlash Off
+</If>
+</IfModule>
+
 # Block direct access to dotfiles (e.g. the FTP-deploy sync-state file).
 # .well-known/ stays reachable: requests target files inside it whose names
 # do not start with a dot (ACME challenge, etc.).
@@ -104,4 +116,9 @@ RewriteCond %{HTTP:Accept} !text/markdown(?:\s*;\s*(?!q\s*=)[^;,]+)*\s*;\s*q\s*=
 RewriteCond %{REQUEST_FILENAME} !\.md$ [NC]
 RewriteCond %{DOCUMENT_ROOT}/$1.md -f
 RewriteRule ^(.+?)/?$ /$1.md [L,T=text/markdown]
+
+# /about -> its index.html
+RewriteCond %{REQUEST_FILENAME}/index.html -f
+RewriteCond %{REQUEST_FILENAME}/.htaccess !-f
+RewriteRule ^([^/]+)$ /$1/index.html [L]
 </IfModule>
