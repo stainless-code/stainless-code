@@ -1,0 +1,123 @@
+---
+/** Every logo in every finish. Picking one puts it on the stage. */
+import { FINISHES, MARKS, steelPicture } from "./files.ts";
+---
+
+<section aria-labelledby="family-heading">
+  <h2 class="sc-section-title" id="family-heading">
+    The family
+  </h2>
+  <p class="lead">
+    Every tool gets the same plate, with its own logo where the dial sits. One
+    part is always colored: the one that answers the tool’s question.{" "}
+    <span data-blume-visibility="web">Pick one to put it on the stage.</span>
+  </p>
+  <ul data-blume-visibility="agents" hidden>
+    {MARKS.map(({ mark, name, meaning }) => (
+      <li>
+        <strong>{name}.</strong> {meaning}{" "}
+        {FINISHES.map(({ finish, name: look }, index) => (
+          <>
+            {index > 0 && ", "}
+            <a href={steelPicture(`${mark}-${finish}`)}>
+              {mark === "stainless" && finish === "tinted" ? "Ink steel" : look}
+            </a>
+          </>
+        ))}
+      </li>
+    ))}
+  </ul>
+  <div class="rows" data-blume-visibility="web">
+    {FINISHES.map(({ finish, name, use }) => (
+      <div aria-label={name} role="group">
+        <p>
+          <strong>{name}</strong>
+          {use}
+        </p>
+        <ul>
+          {MARKS.map(({ mark, name: product }) => (
+            <li>
+              <button
+                aria-label={`${product}, ${name.toLowerCase()}`}
+                data-finish={finish}
+                data-mark={mark}
+                type="button"
+              >
+                <img
+                  alt=""
+                  height="400"
+                  loading="lazy"
+                  src={steelPicture(`${mark}-${finish}`)}
+                  width="400"
+                />
+              </button>
+            </li>
+          ))}
+        </ul>
+      </div>
+    ))}
+  </div>
+</section>
+
+<style>
+  .lead {
+    max-width: 44rem;
+    margin: 0.75rem 0 1.75rem;
+    color: var(--sc-label-strong);
+  }
+
+  .rows > div {
+    display: grid;
+    grid-template-columns: 9.5rem minmax(0, 1fr);
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .rows p {
+    margin: 0;
+    color: var(--sc-label);
+    font-size: 0.875rem;
+    line-height: 1.35;
+  }
+
+  .rows strong {
+    display: block;
+    color: var(--sc-ink);
+    font-size: 1.125rem;
+    letter-spacing: -0.03em;
+  }
+
+  .rows ul {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 0.25rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  button {
+    display: block;
+    width: 100%;
+    border-radius: 1rem;
+    cursor: pointer;
+  }
+
+  button:hover {
+    background: color-mix(in srgb, var(--sc-ink) 5%, transparent);
+  }
+
+  img {
+    width: 100%;
+    height: auto;
+    filter: drop-shadow(0 10px 9px rgb(0 0 0 / 0.26));
+  }
+
+  @media (max-width: 60rem) {
+    .rows > div {
+      grid-template-columns: 1fr;
+      gap: 0.25rem;
+      margin-bottom: 1rem;
+    }
+  }
+</style>

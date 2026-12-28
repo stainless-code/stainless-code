@@ -24,6 +24,7 @@ import Ask from "blume:ask";
 import data from "blume:data";
 
 import { COMPANY } from "../company.ts";
+import LogoMenu from "./LogoMenu.astro";
 import ThemeSwitch from "./ThemeSwitch.astro";
 
 interface Props {
@@ -226,6 +227,7 @@ const clickScript = `(()=>{const dr=()=>{const h=document.querySelector("[data-b
     {assistantEnabled && <Ask strings={assistantStrings} />}
   </div>
 </header>
+<LogoMenu />
 <script is:inline set:html={clickScript} />
 {transparent && <script is:inline set:html={transparentScript} />}
 

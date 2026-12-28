@@ -449,59 +449,37 @@ a:has(.logo-svg):hover .logo-dial {
   transform: rotate(90deg);
 }
 
-/* Product marks, on a 48px grid. Each moves the
-   way its object would. Markup: components/product-icons.ts */
-.mark-ink {
-  fill: none;
-  stroke: currentColor;
-}
-
+/* Product marks, on a 48px grid. The colored part moves the way its tool
+   works. Markup: components/product-icons.ts */
 .mark-move {
   transform-box: fill-box;
   transform-origin: center;
   transition: transform 240ms cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
-.mark-dial {
-  transform-box: view-box;
-  transform-origin: 24px 24px;
-  transition: transform 320ms cubic-bezier(0.34, 1.56, 0.64, 1);
+.mark-fold {
+  transform-origin: right;
 }
 
 :is(a, li, article):has(.mark-svg):hover .mark-press {
-  transform: scale(0.84);
-}
-
-:is(a, li, article):has(.mark-svg):hover .mark-dial {
-  transform: rotate(90deg);
+  transform: scale(0.8);
 }
 
 :is(a, li, article):has(.mark-svg):hover .mark-open {
-  transform: translateX(2px);
+  transform: translateX(3px);
 }
 
-:is(a, li, article):has(.mark-svg):hover .mark-close {
-  transform: translateX(-2px);
+:is(a, li, article):has(.mark-svg):hover .mark-fold {
+  transform: scaleX(0.7);
 }
 
-:is(a, li, article):has(.mark-svg):hover .mark-draw {
-  animation: mark-draw 420ms ease-out;
-}
-
-@keyframes mark-draw {
-  from {
-    stroke-dashoffset: 100;
-  }
+:is(a, li, article):has(.mark-svg):hover .mark-drop {
+  transform: translateY(-3px);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .mark-draw {
-    animation: none !important;
-  }
-
   .logo-dial,
   .mark-move,
-  .mark-dial,
   .sc-key {
     transition: none;
   }

@@ -1,0 +1,92 @@
+---
+import data from "blume:data";
+
+import Footer from "../components/blume/Footer.astro";
+import PageHeader from "../components/blume/PageHeader.astro";
+import PageLayout from "../components/blume/PageLayout.astro";
+import Family from "./_brand/Family.astro";
+import Files from "./_brand/Files.astro";
+import { brandFile } from "./_brand/files.ts";
+import Guide from "./_brand/Guide.astro";
+import Stage from "./_brand/Stage.astro";
+
+const { config } = data;
+const title = "Brand";
+/** The browser tab and search results need more than the heading does. */
+const fullTitle = "Stainless Code logo and brand files";
+const description =
+  "Download the Stainless Code logo as SVG and PNG, see it in brushed steel, and learn how to use it. The logos of its tools are here too.";
+---
+
+<PageLayout
+  analytics={config.analytics}
+  appleIcon={config.appleIcon}
+  banner={config.banner}
+  favicon={config.favicon}
+  fontCssVars={data.fontCssVars}
+  logo={config.logo}
+  navigation={data.navigation}
+  ogEnabled={config.og.enabled}
+  page={{ description, route: "/brand", title: fullTitle }}
+  searchEnabled={config.search.enabled}
+  site={{ description: config.description, title: config.title }}
+  siteUrl={config.site}
+  themeMode={config.theme.mode}
+  x={config.x}
+>
+  <div class="sc-sheet sc-sections">
+    <h1 class="sr-only">{title}</h1>
+    <PageHeader line="in steel." page={{ description, title }} route="/brand" />
+    <Stage />
+    <p class="kit">
+      <span data-blume-visibility="web">
+        To copy the logo from any page, right-click it in the header.
+      </span>
+      <a class="sc-key" download href={brandFile("brand.zip")}>
+        Download all files
+      </a>
+    </p>
+    <div class="grid gap-24 pt-20">
+      <Files />
+      <Guide />
+      <Family />
+    </div>
+  </div>
+  <Footer slot="footer" />
+</PageLayout>
+
+<style>
+  .kit {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin: 2rem 0 0;
+    color: var(--sc-label-strong);
+  }
+
+  /* The stage needs the space more than the title does. */
+  .sc-sheet > :global(.page-header) {
+    margin-block: 2.5rem 1rem;
+  }
+</style>
+
+<script>
+  import { copyFile, copyText, sayFor } from "../components/brand/copy.ts";
+
+  document.addEventListener("click", async (event) => {
+    const target = event.target instanceof Element ? event.target : null;
+    const svg = target?.closest<HTMLElement>("[data-copy-svg]");
+    if (svg) {
+      const copied = await copyFile(svg.dataset.copySvg ?? "");
+      sayFor(svg, copied ? "Copied" : "Couldn’t copy");
+    }
+    const color = target?.closest<HTMLElement>("[data-copy-hex]");
+    const code = color?.querySelector("code");
+    if (color && code) {
+      const copied = await copyText(color.dataset.copyHex ?? "");
+      sayFor(code, copied ? "Copied" : "Couldn’t copy");
+    }
+  });
+</script>

@@ -1,0 +1,441 @@
+---
+/**
+ * The logos in 3D. It starts as a picture, and the 3D code loads once the page
+ * is idle. Without WebGL the picture stays, and the keys switch pictures.
+ *
+ * Web only: the Markdown copy of the page gets the list in `Family.astro`.
+ */
+import {
+  answerPath,
+  bodyPath,
+  DIAL_PATH,
+  PANEL_PATH,
+} from "../../components/brand/drawings.ts";
+import SteelPanel from "../../components/panel/SteelPanel.astro";
+import { FINISHES, MARKS, steelPicture } from "./files.ts";
+---
+
+<div class="stage" data-stage data-blume-visibility="web">
+  <div class="view">
+    <img
+      alt="The Stainless Code logo in steel"
+      class="poster"
+      data-poster
+      height="1200"
+      src={steelPicture("stage-engraved")}
+      width="1200"
+    />
+    <canvas aria-hidden="true" data-canvas></canvas>
+    <p aria-live="polite" class="caption">
+      <strong data-name>{MARKS[0]?.name}</strong>
+      <span data-meaning>{MARKS[0]?.meaning}</span>
+    </p>
+  </div>
+  <SteelPanel
+    engraving={["Drag it to turn it", "Stainless Code"]}
+    label="Choose a logo and a finish"
+  >
+    <div class="keys">
+      {MARKS.map(({ mark, name, meaning }, index) => (
+        <span class="well">
+          <button
+            aria-pressed={index === 0 ? "true" : "false"}
+            data-mark={mark}
+            data-meaning-text={meaning}
+            data-name-text={name}
+            style={
+              mark === "stainless" ? undefined : `--answer: var(--sc-${mark})`
+            }
+            type="button"
+          >
+            <svg aria-hidden="true" viewBox="0 0 48 48">
+              {mark === "stainless" ? (
+                <path d={`${PANEL_PATH}${DIAL_PATH}`} fill-rule="evenodd" />
+              ) : (
+                <>
+                  <path d={bodyPath(mark)} fill-rule="evenodd" />
+                  <path class="answer" d={answerPath(mark)} />
+                </>
+              )}
+            </svg>
+            <span>{mark === "stainless" ? "Stainless" : name}</span>
+          </button>
+        </span>
+      ))}
+    </div>
+    <div class="controls">
+      <div aria-label="Finish" class="finishes" role="group">
+        {FINISHES.map(({ finish, name }) => (
+          <button
+            aria-pressed={finish === "engraved" ? "true" : "false"}
+            data-finish={finish}
+            type="button"
+          >
+            {name}
+          </button>
+        ))}
+      </div>
+      <div class="actions">
+        <button class="sc-key" data-play hidden type="button">
+          Play the motion
+        </button>
+        <button class="sc-key" data-save hidden type="button">
+          Save this view
+        </button>
+      </div>
+    </div>
+  </SteelPanel>
+</div>
+
+<style>
+  .view {
+    position: relative;
+    height: min(62vw, 35rem);
+  }
+
+  .poster,
+  canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    filter: drop-shadow(0 34px 26px rgb(0 0 0 / 0.29))
+      drop-shadow(0 6px 6px rgb(0 0 0 / 0.17));
+  }
+
+  .poster {
+    object-fit: contain;
+  }
+
+  canvas {
+    visibility: hidden;
+    cursor: grab;
+    touch-action: pan-y;
+  }
+
+  canvas:active {
+    cursor: grabbing;
+  }
+
+  [data-ready] canvas {
+    visibility: visible;
+  }
+
+  [data-ready] .poster {
+    visibility: hidden;
+  }
+
+  .caption {
+    position: absolute;
+    bottom: 1.5rem;
+    left: 0;
+    max-width: 17rem;
+    margin: 0;
+    color: var(--sc-label-strong);
+    line-height: 1.45;
+    pointer-events: none;
+  }
+
+  .caption strong {
+    display: block;
+    margin-bottom: 0.25rem;
+    color: var(--sc-ink);
+    font-size: 2rem;
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    line-height: 1.1;
+  }
+
+  .keys {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 0.875rem;
+  }
+
+  .well {
+    padding: 5px;
+    border-radius: 1.0625rem;
+    background: var(--sc-well);
+    box-shadow: var(--sc-well-shadow);
+  }
+
+  .well button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    width: 100%;
+    min-height: 4.5rem;
+    border-radius: 0.75rem;
+    background: linear-gradient(135deg, #232322 0%, #1f1f1e 42%, #141413 42.4%);
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.07);
+    color: #ededea;
+    cursor: pointer;
+    font-weight: 650;
+    transition: scale 90ms ease;
+  }
+
+  .well button:active {
+    scale: 0.97;
+  }
+
+  .well button[aria-pressed="true"] {
+    box-shadow: inset 0 0 0 2px var(--answer, #ededea);
+  }
+
+  .well svg {
+    width: 2rem;
+    height: 2rem;
+    fill: currentColor;
+    opacity: 0.6;
+    transition: opacity 160ms ease;
+  }
+
+  .well button:is(:hover, [aria-pressed="true"]) svg {
+    opacity: 1;
+  }
+
+  .answer {
+    fill: var(--answer);
+  }
+
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-top: 1rem;
+  }
+
+  .finishes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px;
+    padding: 3px;
+    border-radius: 0.75rem;
+    background: var(--sc-well);
+    box-shadow: var(--sc-well-shadow);
+  }
+
+  .finishes button {
+    min-height: 2.5rem;
+    padding-inline: 0.875rem;
+    border-radius: 0.5625rem;
+    color: var(--sc-label-strong);
+    cursor: pointer;
+    font-size: 0.9375rem;
+    font-weight: 600;
+  }
+
+  .finishes button:hover {
+    color: var(--sc-ink);
+  }
+
+  .finishes button[aria-pressed="true"] {
+    background: var(--sc-ink);
+    color: var(--sc-paper);
+  }
+
+  .actions {
+    display: flex;
+    gap: 0.625rem;
+  }
+
+  .actions .sc-key[hidden] {
+    display: none;
+  }
+
+  .actions .sc-key {
+    cursor: pointer;
+  }
+
+  @media (max-width: 60rem) {
+    .well button {
+      flex-direction: column;
+      gap: 0.375rem;
+      min-height: 4.75rem;
+      font-size: 0.8125rem;
+    }
+  }
+
+  @media (max-width: 47rem) {
+    .view {
+      display: flex;
+      flex-direction: column;
+      height: auto;
+    }
+
+    .poster,
+    canvas {
+      height: 84vw;
+    }
+
+    .caption {
+      position: static;
+      max-width: none;
+      padding: 84vw 0 1.25rem;
+    }
+
+    .keys {
+      gap: 0.375rem;
+    }
+
+    .well {
+      padding: 3px;
+      border-radius: 0.875rem;
+    }
+
+    .well button {
+      min-height: 3.25rem;
+      border-radius: 0.6875rem;
+    }
+
+    /* Six names don't fit. The caption above has the one you picked. */
+    .well button span {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+
+    .finishes {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      width: 100%;
+    }
+
+    .actions,
+    .actions .sc-key {
+      flex: 1;
+    }
+  }
+</style>
+
+<script>
+  import type { Mark } from "../../components/brand/drawings.ts";
+  import type { Finish, SteelStage } from "../../components/brand/steel.ts";
+
+  /** "Black steel" becomes "black-steel", like the files to download. */
+  const slug = (name: string) =>
+    name === "stainless"
+      ? "stainless-code"
+      : name.trim().toLowerCase().replaceAll(" ", "-");
+
+  document.addEventListener("astro:page-load", () => {
+    const root = document.querySelector<HTMLElement>("[data-stage]");
+    const canvas = root?.querySelector<HTMLCanvasElement>("[data-canvas]");
+    const poster = root?.querySelector<HTMLImageElement>("[data-poster]");
+    if (!root || !canvas || !poster) {
+      return;
+    }
+
+    let stage: SteelStage | undefined;
+    let left = false;
+    let mark: Mark = "stainless";
+    // A steel plate for a light page, a black one for a dark page.
+    let finish: Finish =
+      document.documentElement.dataset.theme === "dark" ? "black" : "engraved";
+
+    const find = (selector: string) =>
+      root.querySelector<HTMLElement>(selector);
+    const pictures = poster.src.replace(/stage-engraved\.webp$/u, "");
+
+    const show = () => {
+      for (const button of root.querySelectorAll<HTMLElement>("[data-mark]")) {
+        const on = button.dataset.mark === mark;
+        button.setAttribute("aria-pressed", String(on));
+        if (on) {
+          find("[data-name]")!.textContent = button.dataset.nameText ?? "";
+          find("[data-meaning]")!.textContent =
+            button.dataset.meaningText ?? "";
+          poster.alt = `The ${button.dataset.nameText} logo in steel`;
+        }
+      }
+      for (const button of root.querySelectorAll<HTMLElement>(
+        "[data-finish]",
+      )) {
+        button.setAttribute(
+          "aria-pressed",
+          String(button.dataset.finish === finish),
+        );
+      }
+      // The company mark has no color of its own.
+      find("[data-finish='tinted']")!.textContent =
+        mark === "stainless" ? "Ink steel" : "Colored steel";
+      const large =
+        mark === "stainless" && (finish === "engraved" || finish === "black");
+      poster.src = `${pictures}${large ? "stage" : mark}-${finish}.webp`;
+      stage?.show(mark, finish);
+    };
+
+    // The grid further down puts its logos on the stage too.
+    const pick = (event: Event) => {
+      const button =
+        event.target instanceof Element
+          ? event.target.closest<HTMLElement>("[data-mark], [data-finish]")
+          : null;
+      if (!button) {
+        return;
+      }
+      mark = (button.dataset.mark as Mark | undefined) ?? mark;
+      finish = (button.dataset.finish as Finish | undefined) ?? finish;
+      show();
+      if (!root.contains(button)) {
+        root.scrollIntoView({
+          behavior: matchMedia("(prefers-reduced-motion: reduce)").matches
+            ? "auto"
+            : "smooth",
+          block: "start",
+        });
+      }
+    };
+    const page = root.closest("main") ?? document.body;
+    page.addEventListener("click", pick);
+    show();
+
+    const start = async () => {
+      const { createSteelStage } =
+        await import("../../components/brand/steel.ts");
+      if (left) {
+        return;
+      }
+      try {
+        stage = createSteelStage(canvas);
+      } catch {
+        // No WebGL: the picture stays.
+        return;
+      }
+      const play = find("[data-play]")!;
+      const save = find("[data-save]")!;
+      play.hidden = false;
+      save.hidden = false;
+      play.addEventListener("click", () => stage?.play());
+      save.addEventListener("click", () => {
+        const link = document.createElement("a");
+        link.href = stage?.snapshot(1600) ?? "";
+        const look = find("[data-finish][aria-pressed='true']")?.textContent;
+        link.download = `${slug(mark)}-${slug(look ?? finish)}.png`;
+        link.click();
+      });
+      stage.show(mark, finish);
+      root.toggleAttribute("data-ready", true);
+    };
+    if ("requestIdleCallback" in window) {
+      requestIdleCallback(() => void start(), { timeout: 1500 });
+    } else {
+      setTimeout(() => void start(), 200);
+    }
+
+    document.addEventListener(
+      "astro:before-swap",
+      () => {
+        left = true;
+        page.removeEventListener("click", pick);
+        stage?.dispose();
+      },
+      { once: true },
+    );
+  });
+</script>
