@@ -1,0 +1,11 @@
+# Crawlers only read this file at the root of the domain, so it names the sitemap of each tool.
+User-agent: *
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
+Allow: /
+
+Sitemap: https://stainless-code.com/sitemap.xml
+Sitemap: https://stainless-code.com/codemap/sitemap.xml
+Sitemap: https://stainless-code.com/persist/sitemap.xml
+Sitemap: https://stainless-code.com/layers/sitemap.xml
+Sitemap: https://stainless-code.com/lossless/sitemap.xml
+Sitemap: https://stainless-code.com/verdict/sitemap.xml
