@@ -10,7 +10,6 @@ import { currentTabForRoute } from "blume/components/layout/nav-utils.ts";
 import NavSelector from "blume/components/layout/NavSelector.astro";
 import NavTabMenu from "blume/components/layout/NavTabMenu.astro";
 import { resolveSlot } from "blume/components/layout/overrides.ts";
-import Search from "blume/components/layout/Search.astro";
 import type { ComponentOverride } from "blume/core/define-components.ts";
 import { EN_UI } from "blume/core/i18n-ui.ts";
 import type { UIStrings } from "blume/core/i18n-ui.ts";
@@ -25,6 +24,7 @@ import data from "blume:data";
 
 import { COMPANY } from "../company.ts";
 import LogoMenu from "./LogoMenu.astro";
+import Search from "./Search.astro";
 import ThemeSwitch from "./ThemeSwitch.astro";
 
 interface Props {
