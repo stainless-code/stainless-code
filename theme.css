@@ -503,19 +503,6 @@ a:has(.logo-svg):hover .logo-dial {
   filter: invert(1);
 }
 
-/* Cmd+K: cancel Blume's icon `mt-0.5` on product marks so they sit on the label midline. */
-blume-search [data-blume-search-results] span.shrink-0:has(.mark-svg) {
-  align-self: center;
-  margin-top: 0;
-  line-height: 0;
-}
-
-blume-search [data-blume-search-results] .mark-svg {
-  display: block;
-  width: 1.125rem;
-  height: 1.125rem;
-}
-
 /* Question-and-answer tables in one section. Rows are grids so the columns line
  * up from group to group; on a phone the answer sits under its question. The
  * header repeats in every group, so it stays for screen readers only. */
