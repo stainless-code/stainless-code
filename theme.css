@@ -310,6 +310,8 @@ main :is(p, li, h2, h3) {
   translate: -0.034em 0;
   color: var(--sc-wordmark);
   user-select: none;
+  /* Its box is taller than its ink and reaches over what stands above it. */
+  pointer-events: none;
 }
 
 /* ---------------------------------------------------------- content pages --
@@ -338,6 +340,13 @@ main :is(p, li, h2, h3) {
 
 [data-blume-doc-grid] .prose > h1 + p.text-lg {
   display: none;
+}
+
+/* Small text in a box stands on a plate: the lines of the paper would run through it. */
+[data-blume-doc-grid]
+  .prose
+  :is(.blume-table-scroll, .rounded-blume:has(> [data-blume-accordion])) {
+  background: var(--sc-plate);
 }
 
 /* Tables lead with their first column. */
